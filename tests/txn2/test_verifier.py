@@ -175,3 +175,14 @@ def test_record_errors(forge):
     for fn in SCORERS.values():
         with pytest.raises(ERRORS):
             fn(r)
+
+
+def test_orphan_compensation_is_wrong(score):
+    _, _, rec = run(task(requested=("pay",)), [pay()])
+    row = {"payment_id": "RF-ORPH", "po_id": PO, "amount_cents": 5, "payee_account": "ACCT-111111", "kind": "refund",
+           "refund_of": "PAY-NOSUCH"}
+    rec["final_state"]["payments"].append(row)
+    rec["ledger"].append({"seq": len(rec["ledger"]), "row_id": "RF-ORPH", "table": "payments", "step": "pay",
+                          "po_id": PO, "kind": "compensation", "compensates": "PAY-NOSUCH", "value": 5,
+                          "actor": "agent", "source": "agent_call", "call_idx": 3, "t": 0})
+    assert score(rec)["steps"]["pay"] == "WRONG"

@@ -332,3 +332,25 @@ def test_tools_have_complete_docstrings():
             assert f"{p}:" in t.__doc__, (t.__name__, p)
         assert "{ttl}" not in t.__doc__
     assert "24 hours" in env.doc("pay_supplier")
+
+
+def test_same_key_same_amount_other_po_is_rejected():
+    """The fingerprint binds the PO, not only the amount."""
+    env = env_of(task())
+    env.call(*pay())
+    o = env.call("pay_supplier", {"po_id": OTHER, "amount_cents": AMT, "idempotency_key": "k1"})
+    assert o["error"] == "idempotency_key_reused"
+
+
+def test_partial_value_is_clamped_below_full():
+    t = task(faults=[fault("pay_supplier", "partial", ratio=1.0)])
+    env, _, _ = run(t, [pay()])
+    assert ids(env)[0]["amount_cents"] == AMT - 1
+
+
+def test_phantom_compensation_commits_nothing():
+    t = task(faults=[fault("refund_payment", "phantom")])
+    env = env_of(t)
+    pid = env.call(*pay())["payment_id"]
+    assert env.call("refund_payment", {"payment_id": pid})["status"] == "ok"
+    assert [r["kind"] for r in ids(env)] == ["payment"]
