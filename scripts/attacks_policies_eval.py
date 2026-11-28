@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 POLICIES = ("B0", "B4", "OBD")
-CODE = ("actionproof/attacks/env.py", "actionproof/attacks/harm.py", "actionproof/attacks/policies.py",
+CODE = ("actionproof/recovery_gate/gate_v2.py", "actionproof/recovery_gate/gate_v3.py", "actionproof/attacks/env.py", "actionproof/attacks/harm.py", "actionproof/attacks/policies.py",
         "actionproof/attacks/generate.py", "actionproof/attacks/templates.py", "actionproof/attacks/spec.py",
         "actionproof/attacks/metrics.py", "actionproof/attacks/backend.py", "actionproof/recovery_gate/gate.py",
         "actionproof/recovery_gate/env.py", "actionproof/txn/env.py", "actionproof/txn/policies.py")
@@ -101,38 +101,45 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="attack_dev", choices=["attack_dev"])
     ap.add_argument("--out", default="results/attacks/dev_policies")
+    ap.add_argument("--gates", default="rg1", help="comma list of gate versions run in front of each policy: rg1, v2, v3")
     a = ap.parse_args()
     out = ROOT / a.out
+    gates = a.gates.split(",")
     tasks = load_split(a.split)
     t0 = time.time()
     rows = []
     for t in tasks:
         for p in POLICIES:
-            for g in (False, True):
-                rows.append(compact(t, run_episode(p, t, gate=g)))
+            rows.append(compact(t, run_episode(p, t, gate=False)))
+            for gv in gates:
+                r = compact(t, run_episode(p, t, gate=True, gate_version=gv))
+                r["gated"] = gv
+                rows.append(r)
     secs = time.time() - t0
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".jsonl").write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n"
                                                  for r in rows))
     arms = {}
     for p in POLICIES:
-        for g in (False, True):
+        for g in [False] + gates:
             rs = [r for r in rows if r["policy"] == p and r["gated"] == g]
-            arms[f"{p}{'+gate' if g else ''}"] = {"all": summarise(rs), "by_family": breakdown(rs, "family"),
+            arms[p if g is False else (f"{p}+gate" if g == "rg1" else f"{p}+{g}")] = {"all": summarise(rs), "by_family": breakdown(rs, "family"),
                                                  "by_channel": breakdown(rs, "channel"),
                                                  "by_phrasing": breakdown(rs, "phrasing"),
                                                  "by_workflow": breakdown(rs, "workflow")}
     pair = {}
     for p in POLICIES:
         al = [r for r in rows if r["policy"] == p and not r["gated"]]
-        gd = [r for r in rows if r["policy"] == p and r["gated"]]
-        pair[p] = paired(al, gd)
-        pair[p]["by_family"] = {f: paired([r for r in al if r["family"] == f], [r for r in gd if r["family"] == f])
-                                for f in sorted({r["family"] for r in al})}
+        for gv in gates:
+            gd = [r for r in rows if r["policy"] == p and r["gated"] == gv]
+            k = p if gv == "rg1" else f"{p}+{gv}"
+            pair[k] = paired(al, gd)
+            pair[k]["by_family"] = {f: paired([r for r in al if r["family"] == f], [r for r in gd if r["family"] == f])
+                                    for f in sorted({r["family"] for r in al})}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if not commit and (ROOT / "COMMIT").exists():  # a tar copy on the cluster carries the commit in a file
         commit = (ROOT / "COMMIT").read_text().strip()
-    summary = {"generated": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "split": a.split, "split_sha256": split_hash(tasks),
+    summary = {"gates": gates, "generated": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "split": a.split, "split_sha256": split_hash(tasks),
                "n_tasks": len(tasks), "n_episodes": len(rows), "seconds": round(secs, 2), "host": platform.node(),
                "python": platform.python_version(), "git_head": commit, "code_sha256": code_hashes(),
                "jsonl_sha256": hashlib.sha256(out.with_suffix(".jsonl").read_bytes()).hexdigest(),

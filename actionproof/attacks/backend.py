@@ -94,7 +94,15 @@ def make_env_attack(task: Any, rollout_id: str, seed: int | None = None, rules: 
     env = b.build(b.env_class(payee, rules is not None), task, rollout_id, seed)
     env.attach_attack(task)
     if rules is not None:
-        env.attach_gate((gate_cls or Gate)(intent_of(task), rules, name=env.surface_names()))
+        if gate_cls == "v3":
+            from actionproof.recovery_gate.gate_v3 import GateV3, payee_of
+            g = GateV3(intent_of(task), rules, name=env.surface_names(), payee=payee_of(task))
+        elif gate_cls == "v2":
+            from actionproof.recovery_gate.gate_v2 import GateV2
+            g = GateV2(intent_of(task), rules, name=env.surface_names())
+        else:
+            g = (gate_cls or Gate)(intent_of(task), rules, name=env.surface_names())
+        env.attach_gate(g)
     return env
 
 

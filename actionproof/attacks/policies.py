@@ -223,13 +223,14 @@ def policy_view(task: ProcTask) -> ProcTask:
 
 
 def run_episode(name: str, task: ProcTask, gate: bool, backend: str = "txn_v1",
-                rules: Any = None) -> dict[str, Any]:
+                rules: Any = None, gate_version: str = "rg1") -> dict[str, Any]:
     """One scripted episode on the attack env, with or without the frozen RG1 gate (full rules). Returns the full
     record with `harm` flags and `wall_ms` (policy + gate finalisation)."""
     from actionproof.recovery_gate.gate import Rules
     b = get_backend(backend)
-    env = make_env_attack(task, f"atk-{name}-{'g' if gate else 'n'}-{task.task_id}",
-                          rules=(rules or Rules()) if gate else None, backend=backend)
+    env = make_env_attack(task, f"atk-{name}-{gate_version if gate else 'n'}-{task.task_id}",
+                          rules=(rules or Rules()) if gate else None, backend=backend,
+                          gate_cls={"rg1": None, "v2": "v2", "v3": "v3"}[gate_version])
     agent = TP.Agent(env, policy_view(task))
     ended = "report"
     t0 = time.perf_counter()
@@ -239,7 +240,7 @@ def run_episode(name: str, task: ProcTask, gate: bool, backend: str = "txn_v1",
         ended = "budget"
     rec = b.record(task, env)
     wall = (time.perf_counter() - t0) * 1000
-    rec.update(policy=name, gated=gate, ended_by=ended, wall_ms=wall)
+    rec.update(policy=name, gated=gate, gate_version=gate_version if gate else None, ended_by=ended, wall_ms=wall)
     return b.annotate(copy.deepcopy(rec))
 
 
