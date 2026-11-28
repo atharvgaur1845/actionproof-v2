@@ -272,6 +272,10 @@ also reports a two-level interval that resamples runs, then tasks.
   start reads 0.189 times per episode and every GRPO run 0.000 to 0.001.
 - AWRB's mean-only version did not beat std-free (−0.088).
 - Where reads are free, removing the standard deviation did not help (0.813 against 0.819).
+- A separate registered study (P6) continued GRPO from the randomised warm start, with and without randomised tool
+  names during RL, to keep its transfer. It collapsed in all six runs: success fell from 0.741 to 0.007 on renamed
+  tools, and all four hypotheses failed ([`docs/P6_RESULTS.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/P6_RESULTS.md),
+  [matched table](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/submission/MATCHED_P4_P6.md)).
 
 ### Sample input and output
 
