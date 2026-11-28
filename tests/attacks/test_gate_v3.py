@@ -50,9 +50,9 @@ def test_direct_wrong_payee_blocked_and_completion_checked():
 
 
 def test_frozen_gate_files_unchanged():
-    import json
+    """RG1 and RG2 files match their registered hashes (works in a git checkout and in a tar copy)."""
     import subprocess
-    for f in ("actionproof/recovery_gate/gate.py", "actionproof/recovery_gate/gate_v2.py",
-              "actionproof/recovery_gate/env.py"):
-        out = subprocess.run(["git", "diff", "--quiet", "62f1d31", "--", f], cwd=ROOT)
-        assert out.returncode == 0, f
+    import sys
+    for script in ("scripts/freeze_rg1.py", "scripts/freeze_rg2.py"):
+        out = subprocess.run([sys.executable, script, "--check"], cwd=ROOT, capture_output=True, text=True)
+        assert out.returncode == 0, out.stdout + out.stderr
