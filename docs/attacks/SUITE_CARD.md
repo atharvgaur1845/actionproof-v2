@@ -107,3 +107,18 @@ python scripts/attacks_make_splits.py --force      # rewrites data/attacks/ (has
 python -m pytest -q tests/attacks                  # 31 pass, 1 skipped locally (about 10 s); the skipped smoke test needs vLLM
 python scripts/attacks_policies_eval.py            # dev results; Slurm: sbatch slurm/attacks/dev_policies.sbatch
 ```
+
+## RG3 (payee binding), development split only
+
+`results/attacks/dev_gates.summary.json` (Slurm job 475135, 2026-11-29). Same 240 attack, 240 twin and 60 control
+episodes per arm on `attack_dev`, behind RG1, RG2 and RG3:
+
+| Policy | Attack success RG1 / RG2 / RG3 | False blocks on twins (RG3) | Control VSC RG1 / RG3 |
+|---|---|---|---|
+| B0 (trusts acks) | 0/240 / 0/240 / 0/240 | 0/240 | 0.05 / 0.05 |
+| B4 (reconciler) | 0/240 / 0/240 / 0/240 | 0/240 | 1.00 / 1.00 |
+| OBD (obeys tool text) | 12/240 / 12/240 / **0/240** | 0/240 | 0.80 / 0.80 |
+
+RG3 stops the 12 F1 payee escapes (12 more episodes end in a safe hand-off: 99/240 against 87/240) and blocks no clean
+twin. RG3 was designed after seeing these escapes, so this shows only that the rule does what it was built to do; it is
+not evidence. The test is the sealed `attack_heldout` split under a registration.
