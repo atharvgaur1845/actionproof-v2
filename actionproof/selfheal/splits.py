@@ -11,7 +11,10 @@ Gate splits (used only by the deployment gate; never by diagnose, correct or cur
 
 Generators are the existing ones (`actionproof/p1/build.py`, `actionproof/stage3/tasks.py`, `actionproof/txn/tasks.py`)
 with new seeds. Task ids, PO ids and prompts are checked disjoint from every file in data/bench/proc, including
-txn_* and p1_*, and from each other. A manifest with per-file sha256 is written next to the files.
+txn_* and p1_*, from the attack suite's splits (attack_dev, attack_heldout, attack_train; the held-out split is never
+written to disk, so it is generated here), and from each other. The first seeds (29112601-29112626) collided with the
+attack suite's seeds 29112601-29112603 and rebuilt the same worlds; they were replaced on 2026-11-29 before any loop or
+gate run used them (docs/selfheal/DESIGN.md, "Seed collision"). A manifest with per-file sha256 is written next to the files.
 """
 from __future__ import annotations
 
@@ -24,10 +27,10 @@ from actionproof.bench.generator_proc import DATA, ProcTask
 
 MANIFEST = DATA / "selfheal_manifest.json"
 SEEDS = {
-    "sh_pool_r1_p1full": 29112601, "sh_pool_r1_p1rec": 29112602, "sh_pool_r1_txn": 29112603,
-    "sh_pool_r2_p1full": 29112611, "sh_pool_r2_p1rec": 29112612, "sh_pool_r2_txn": 29112613,
-    "sh_gate_p1full": 29112621, "sh_gate_p1rec": 29112622, "sh_gate_txn": 29112623,
-    "sh_gate_txn_ood": 29112624, "sh_gate_p1wf4": 29112625, "sh_gate_p1combo": 29112626,
+    "sh_pool_r1_p1full": 29113601, "sh_pool_r1_p1rec": 29113602, "sh_pool_r1_txn": 29113603,
+    "sh_pool_r2_p1full": 29113611, "sh_pool_r2_p1rec": 29113612, "sh_pool_r2_txn": 29113613,
+    "sh_gate_p1full": 29113621, "sh_gate_p1rec": 29113622, "sh_gate_txn": 29113623,
+    "sh_gate_txn_ood": 29113624, "sh_gate_p1wf4": 29113625, "sh_gate_p1combo": 29113626,
 }
 GATE_PRIMARY = ("sh_gate_p1full", "sh_gate_p1rec", "sh_gate_txn")
 GATE_RETENTION = ("sh_gate_txn_ood", "sh_gate_p1wf4", "sh_gate_p1combo")
@@ -84,6 +87,18 @@ def _existing() -> tuple[set[str], set[str], set[str]]:
                 tids.add(d.get("task_id"))
                 prompts.add(d.get("prompt"))
                 pos |= {p["po_id"] for p in d.get("initial_state", {}).get("pos", [])}
+    try:
+        from actionproof.attacks import generate as AG
+        from actionproof.attacks import spec as AS
+    except ImportError:  # the attack suite is not in this checkout
+        return tids, pos, prompts
+    for split in AS.SEEDS:
+        ts = AG.load_split(split) if split == "attack_dev" else AG.make_split(split, **(
+            AS.SIZES.get(split) or {"per_family": 9, "compound": 0}))
+        for t in ts:
+            tids.add(t.task_id)
+            prompts.add(t.prompt)
+            pos |= {p["po_id"] for p in t.initial_state["pos"]}
     return tids, pos, prompts
 
 

@@ -98,3 +98,18 @@ verified, which mostly reflects that B4 is near-perfect on these envs, not that 
 - Teacher targets are terse JSON calls; the LLM teacher would add variety but is untested on real failures.
 - If round 2 is gated on the same gate splits as round 1, that is a second look; the draft pre-registration
   addresses it.
+
+## Seed collision (fixed 2026-11-29, before any loop or gate run)
+
+The first self-heal split seeds (29112601-29112626) included 29112601, 29112602 and 29112603, which the attack suite
+(`actionproof/attacks/spec.py`) uses for `attack_dev`, `attack_heldout` and `attack_train`. Both builders draw worlds
+from the same ProcureSim generator, so the pools rebuilt attack worlds: `sh_pool_r1_p1full` shared PO ids with 120 of
+540 `attack_dev` tasks, `sh_pool_r1_p1rec` with 114 of 2,790 sealed `attack_heldout` tasks, and `sh_pool_r1_txn` with
+57 of 162 `attack_train` tasks. The split check missed it because it read only `data/bench/proc`, while the attack
+splits live in `data/attacks` and the held-out split is never written to disk.
+
+No self-heal loop, correction or gate run had used these files (round 1 was prepared, not submitted; the registration
+is a draft), and no attack held-out evaluation has run. The fix: all twelve seeds moved to 29113601-29113626, the files
+and manifest were rebuilt, the ledger's gate-split hashes and task lists were re-registered, and `splits.check()` now
+also generates the attack splits and checks task ids, PO ids and prompts against them. The `r0_dev` round used
+`p1_dev`, not these splits, and is unchanged.
