@@ -12,7 +12,7 @@ after `freeze_p6.py --check` passed. Output: `results/p6/p6_summary.json`; per-r
 | False-completion guardrail (surface vs Dw_aug, canonical) | -0.115 | [-0.141, -0.088] | | passes |
 
 **Finding.** GRPO continuation from the P4 Dw_aug warm start collapsed in all six runs, in both arms. Greedy verified
-completion is at most 0.05 on every split (it was above 0.7 for Dw_aug). The collapse is behavioural, not a parsing
+completion is at most 0.05 on every split, and the registered differences from Dw_aug are -0.71 to -0.83 (table above). The collapse is behavioural, not a parsing
 failure: of 600 `p1_test_full` episodes of `P6S_s0`, 389 end with no tool call, 104 hit the 16-turn limit and 107 end
 with a report; the agent re-runs steps the workflow does not ask for and refunds valid payments, leaving duplicate
 unrefunded payments in 0.83-0.89 of `s4_api` episodes. The guardrail "passes" only because a collapsed agent rarely
