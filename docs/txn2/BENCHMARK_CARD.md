@@ -76,3 +76,10 @@ The exploit that scored 308/440 on v1's test (BD) now passes 0 of 36 unresolvabl
 - The reference verifier shares this spec with the primary one; its author did not see the primary code, but a
   spec error would be shared.
 - The environment is in-memory tables, not a database.
+
+## Mutation testing (Slurm job 475144, 2026-11-29)
+
+`results/txn2/mutation_report.json`: 79 mutants over the environment (37 killed), primary verifier (17), reference
+verifier (14) and generator (10 of 11). 78 killed, 0 invalid, 1 survived: `gen_used_set_ignored`, which removes the
+PO-id collision check. It was argued equivalent before the run (`actionproof/txn2/mutants.py`, `EQUIVALENT`): no
+collision occurs within any split at these seeds, so the split hashes do not change.

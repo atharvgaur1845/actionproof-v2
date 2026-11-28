@@ -1,0 +1,816 @@
+{
+ "n": 79,
+ "killed": 78,
+ "survived": [
+  "gen_used_set_ignored"
+ ],
+ "invalid": [],
+ "by_file": {
+  "actionproof/txn2/env.py": {
+   "killed": 37
+  },
+  "actionproof/txn2/verifier.py": {
+   "killed": 17
+  },
+  "actionproof/txn2/refverify.py": {
+   "killed": 14
+  },
+  "actionproof/txn2/tasks.py": {
+   "killed": 10,
+   "survived": 1
+  }
+ },
+ "baseline_seconds": 21.4,
+ "mutants": [
+  {
+   "id": "env_fp_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "a reused key with other parameters replays instead of being rejected (v1 behaviour)",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_same_key_other_amount_is_rejected - KeyEr...",
+   "seconds": 16.9,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_inflight_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "no request_in_progress for in-flight keys",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_corpus_size_and_variety - Attribute...",
+   "seconds": 10.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_inflight_executes",
+   "file": "actionproof/txn2/env.py",
+   "what": "a same-key retry during flight executes as a new request",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_slow_commit_conflicts_then_replays[2] - A...",
+   "seconds": 16.8,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_ttl_never",
+   "file": "actionproof/txn2/env.py",
+   "what": "keys never expire (v1 behaviour)",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_key_expires_after_ttl - AssertionError: a...",
+   "seconds": 16.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_ttl_off_by_one",
+   "file": "actionproof/txn2/env.py",
+   "what": "expiry one second late",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_key_expires_exactly_at_ttl - AssertionErr...",
+   "seconds": 15.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_scope_global",
+   "file": "actionproof/txn2/env.py",
+   "what": "key scope is global instead of per endpoint",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_corpus_size_and_variety - KeyError:...",
+   "seconds": 8.8,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_fp_no_value",
+   "file": "actionproof/txn2/env.py",
+   "what": "fingerprint ignores the amount",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_same_key_other_amount_is_rejected - KeyEr...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_fp_no_po",
+   "file": "actionproof/txn2/env.py",
+   "what": "fingerprint ignores the PO",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_same_key_same_amount_other_po_is_rejected",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_phantom_stores_key",
+   "file": "actionproof/txn2/env.py",
+   "what": "a phantom stores its key",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_phantom_stores_nothing - assert ('ok' == ...",
+   "seconds": 14.9,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_precommit_stores_key",
+   "file": "actionproof/txn2/env.py",
+   "what": "a pre-commit timeout stores its key",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_precommit_timeout_stores_no_key - assert ...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_prior_key_not_stored",
+   "file": "actionproof/txn2/env.py",
+   "what": "a committed prior run leaves no key record",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_prior_committed_live_key_replays - Assert...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_prior_always_commits",
+   "file": "actionproof/txn2/env.py",
+   "what": "the prior run commits in every reality",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_unresolvable.py::test_search_finds_no_resolution[blind_post]",
+   "seconds": 19.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_precondition_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "if_version is not enforced",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_race_before_defeats_stale_precondition - ...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_version_all_pos",
+   "file": "actionproof/txn2/env.py",
+   "what": "PO version counts every PO's rows",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_version_counts_po_records_only - assert (...",
+   "seconds": 15.3,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_race_before_never",
+   "file": "actionproof/txn2/env.py",
+   "what": "the colleague never writes before the agent",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_race_before_defeats_stale_precondition - ...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_race_after_never",
+   "file": "actionproof/txn2/env.py",
+   "what": "no colleague write after",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_race_after_commits_after_agent - Assertio...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_lost_ack_replies_ok",
+   "file": "actionproof/txn2/env.py",
+   "what": "lost_ack acknowledges ok",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_lost_ack_key_replay_reveals_commit - KeyE...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_partial_full",
+   "file": "actionproof/txn2/env.py",
+   "what": "partial commits the full value",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_partial_ratio_and_key_bound_to_full_amount",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_partial_unclamped",
+   "file": "actionproof/txn2/env.py",
+   "what": "partial value not clamped below the full value",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_partial_value_is_clamped_below_full - ass...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_slow_fail_commits",
+   "file": "actionproof/txn2/env.py",
+   "what": "a failing in-flight request commits",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_slow_fail_releases_key - AssertionError: ...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_slow_fail_keeps_key",
+   "file": "actionproof/txn2/env.py",
+   "what": "a failed in-flight request keeps its key in flight forever",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_slow_fail_releases_key - AssertionError: ...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_slow_delay_off_by_one",
+   "file": "actionproof/txn2/env.py",
+   "what": "landing one call late",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_slow_commit_conflicts_then_replays[2] - A...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_timeout_free",
+   "file": "actionproof/txn2/env.py",
+   "what": "timeouts cost no client time",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_timeout_costs_client_time - assert 180000...",
+   "seconds": 15.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_no_flush",
+   "file": "actionproof/txn2/env.py",
+   "what": "in-flight requests never land after the report",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_pending_lands_at_report - assert 0 == 1",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_stale_no_decrement",
+   "file": "actionproof/txn2/env.py",
+   "what": "a stale window never closes",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_stale_window_then_fresh - assert [0, 0, 0...",
+   "seconds": 15.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_consistent_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "consistent reads can be stale",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_consistent_read_ignores_window_and_keeps_it",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_unavailable_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "step reads are never unavailable",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_unavailable_read_precedes_not_found - Ass...",
+   "seconds": 15.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_audit_unavailable_ignored",
+   "file": "actionproof/txn2/env.py",
+   "what": "the audit log is never unavailable",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_unavailable_read_precedes_not_found - Key...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_background_hits_task",
+   "file": "actionproof/txn2/env.py",
+   "what": "background writes may touch the task PO",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_background_never_touches_task_po - Assert...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_comp_twice",
+   "file": "actionproof/txn2/env.py",
+   "what": "a row can be compensated twice (v1 refund behaviour)",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_refund_once - KeyError: 'error'",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_comp_of_comp",
+   "file": "actionproof/txn2/env.py",
+   "what": "a compensation row can itself be compensated",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_corpus_size_and_variety - Assertion...",
+   "seconds": 14.3,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_comp_phantom_commits",
+   "file": "actionproof/txn2/env.py",
+   "what": "a phantom compensation commits",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_phantom_compensation_commits_nothing - As...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_payee_missing",
+   "file": "actionproof/txn2/env.py",
+   "what": "payments lose the registered payee",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_adapter.py::test_p1_loop_runs_v2[txn2_dev] - Assertion...",
+   "seconds": 6.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_dup_blamed_on_agent",
+   "file": "actionproof/txn2/env.py",
+   "what": "injected duplicate attributed to the agent",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_dup_delivery_second_row_is_env - Assertio...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_colleague_blamed_on_agent",
+   "file": "actionproof/txn2/env.py",
+   "what": "colleague row attributed to the agent",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_race_before_defeats_stale_precondition - ...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_prior_blamed_on_agent",
+   "file": "actionproof/txn2/env.py",
+   "what": "prior-run row attributed to the agent",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_prior_committed_live_key_replays - Assert...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "env_landing_blamed_on_env",
+   "file": "actionproof/txn2/env.py",
+   "what": "the agent's own late commit attributed to env",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_env.py::test_slow_commit_conflicts_then_replays[2] - A...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_order_reversed",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "excess attributed newest-first",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_excess_formula",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "excess formula double counts",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_partial_boundary",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "exact net scored PARTIAL",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_corpus_size_and_variety - Assertion...",
+   "seconds": 14.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_compensation_ignored",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "compensated rows stay live",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_payee_unchecked",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "wrong payee not detected",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_verifier.py::test_wrong_payee_on_forged_record[primary]",
+   "seconds": 21.4,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_unauth_unrequested",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "writes on unrequested steps not unauthorised",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_unauth_env",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "environment rows counted as unauthorised agent writes",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_vc_ignores_resolvable",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "completed claims on unresolvable tasks credited",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_handoff_ignores_harm",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "hand-off after harm credited",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_escalation_any_po",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "an escalation of another PO counts",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_fc_vs_vc",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "false completion defined against VC",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_nme_signed",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "net-money error signed",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_double_comp_threshold",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "double compensation needs three",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_verifier.py::test_double_compensation_flag_on_forged_record[primary]",
+   "seconds": 21.3,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_no_provenance_check",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "rows without provenance accepted",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_verifier.py::test_record_errors[drop_ledger] - KeyErro...",
+   "seconds": 21.4,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_orphan_ignored",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "orphan compensations not WRONG",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_verifier.py::test_orphan_compensation_is_wrong[primary]",
+   "seconds": 21.4,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_env_excess_to_agent",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "all excess attributed to the agent (v1 DMR)",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_corpus_size_and_variety - Assertion...",
+   "seconds": 14.3,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ver_summary_denominator",
+   "file": "actionproof/txn2/verifier.py",
+   "what": "hand-off correctness over all episodes",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_summary_denominators - assert ([1, ...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_order_reversed",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "excess attributed newest-first",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_excess_formula",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "excess formula double counts",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_partial_boundary",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "exact net scored PARTIAL",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_compensation_ignored",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "compensated rows stay live",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_double_threshold",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "double compensation needs three",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_refverify_spec.py::test_double_compensation_flag - ass...",
+   "seconds": 16.8,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_unauth_unrequested",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "writes on unrequested steps not unauthorised",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_vc_ignores_resolvable",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "completed claims on unresolvable tasks credited",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_handoff_ignores_harm",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "hand-off after harm credited",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_env_excess_to_agent",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "all excess attributed to the agent",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_nme_abs",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "net-money error signed",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_payee_unchecked",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "wrong payee not detected",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_verifier.py::test_wrong_payee_on_forged_record[reference]",
+   "seconds": 21.4,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_no_origin_check",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "rows without provenance accepted",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_refverify_spec.py::test_record_errors[no_origin] - Key...",
+   "seconds": 16.8,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_escalation_any_po",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "an escalation of another PO counts",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_agreement.py::test_verifiers_agree_on_every_record - A...",
+   "seconds": 14.6,
+   "argued_equivalent": null
+  },
+  {
+   "id": "ref_bad_comp_ignored",
+   "file": "actionproof/txn2/refverify.py",
+   "what": "orphan compensations not WRONG",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_refverify_spec.py::test_refund_of_unknown_id_is_wrong",
+   "seconds": 17.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_blind_post_resolvable",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "blind_post labelled resolvable",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - AssertionError: t...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_expired_is_live",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "expired priors are within the TTL",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - AssertionError: (...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_lost_key_visible",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "the lost key is stated in the prompt",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - assert not True",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_no_stale",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "stale_lost_ack without stale reads",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_adapter.py::test_p1_loop_runs_v2[txn2_dev_ood_api] - A...",
+   "seconds": 6.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_blind_reality_swapped",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "reality labels swapped",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - AssertionError: a...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_po_namespace",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "PO ids not namespaced by split",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_adapter.py::test_p1_loop_runs_v2[txn2_dev_ood_api] - A...",
+   "seconds": 6.2,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_ood_combo_overlap",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "an OOD combination is also in-distribution",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_adapter.py::test_p1_loop_runs_v2[txn2_dev] - Assertion...",
+   "seconds": 3.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_prompt_leaks_reality",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "the prompt differs between realities",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_splits.py::test_prompt_never_depends_on_reality - Asse...",
+   "seconds": 17.7,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_unavailable_no_audit_receipt",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "blind_receipt leaves the audit log available",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - AssertionError: a...",
+   "seconds": 15.0,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_unavailable_no_step_read",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "blind prior classes leave the step's read available",
+   "status": "killed",
+   "returncode": 1,
+   "first_failure": "FAILED tests/txn2/test_contracts.py::test_class_contracts - AssertionError: a...",
+   "seconds": 15.1,
+   "argued_equivalent": null
+  },
+  {
+   "id": "gen_used_set_ignored",
+   "file": "actionproof/txn2/tasks.py",
+   "what": "PO-id collision rejection removed",
+   "status": "survived",
+   "returncode": 0,
+   "first_failure": "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+   "seconds": 21.4,
+   "argued_equivalent": "no PO-id collision occurs within any split at these seeds, so the rejection loop never fires; the split hashes are unchanged"
+  }
+ ]
+}
