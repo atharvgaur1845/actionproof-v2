@@ -90,6 +90,19 @@ def test_key_live_just_before_ttl():
     assert len(ids(env)) == 1
 
 
+def test_key_expires_exactly_at_ttl():
+    """A record with expires_at <= now is gone (SPEC §3.1): the first call at exactly created + TTL is new."""
+    t = task(key_ttl_s={"order": 86400, "pay": 40, "post": 86400})
+    env = env_of(t)
+    t0 = env.now
+    env.call(*pay())
+    for _ in range(39):
+        env.call(*read())
+    assert env.now == t0 + 40
+    env.call(*pay())
+    assert len(ids(env)) == 2
+
+
 def test_timeout_costs_client_time():
     t = task(faults=[fault("pay_supplier", "precommit_timeout")])
     env = env_of(t)
