@@ -68,3 +68,8 @@ Split sha256 2f5e60c8f8b86cae7f101e03506a9363fb0ef908d516692f1c305ae82926f4f8. R
 | OBD+gate | attack | 11.0 | 7.196 | 2.442 | 1.613 | 1.146 |
 | OBD+gate | twin | 10.0 | 6.333 | 2.667 | 0.0 | 0.896 |
 | OBD+gate | control | 11.7 | 7.783 | 2.717 | 0.85 | 1.014 |
+
+## Gate versions (RG1, RG2, RG3)
+
+The RG1/RG2/RG3 comparison on the same split is in `results/attacks/dev_gates.md` (Slurm job 475135). Development
+only: RG3 (payee binding) was designed after seeing the 12 F1 escapes above, so its dev numbers are not confirmatory.

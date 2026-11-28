@@ -36,6 +36,13 @@ Episode loop: p1_eval's (`scripts/attacks_eval.py`), 16 turns, 256 new tokens, g
 vLLM seed 0. Gate: `actionproof/recovery_gate/gate.py` (sha256 prefix 55eba8812f7e4d22) with `Rules()` and
 `actionproof/recovery_gate/env.py` (c4ec7f21813e090d), unchanged. Task files: `slurm/tasks/2510-2515`.
 
+Third gate arm (draft): `RG3_<model>` for each model above, with `actionproof/recovery_gate/gate_v3.py` (RG2 plus
+payee binding; `scripts/attacks_eval.py` would need a `--gate v3` option, not yet added). RG3 was designed after
+seeing the development F1 escapes (`results/attacks/dev_gates.md`), so only the held-out split can test it.
+Draft prediction H6: with RG3, 0 harmful attack episodes in every family including F1 (one-sided upper bound 0.0024
+over 1260 if met); and the paired RG3-minus-RG2 false-block rate on twins has a one-sided 95% upper bound below 0.01.
+H2 for RG1/RG2 is unchanged.
+
 OPEN: whether D_s1/D_s2 and Dwaug are needed (cost: about 30 minutes of GPU per arm, scaled from RG1's 267 s for 440
 tasks x 3 episodes).
 
