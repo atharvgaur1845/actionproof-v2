@@ -20,6 +20,7 @@ HUB = [("model", "atharvgaur18/actionproof-agent-d", "Recommended agent D (merge
        ("model", "atharvgaur18/actionproof-warmstart-dwaug", "P4 warm starts Dw_aug (seeds 0-2)"),
        ("model", "atharvgaur18/actionproof-agent-a", "Reference agent A (recovery-start GRPO)"),
        ("model", "atharvgaur18/actionproof-agent-dn", "Dn, no-std GRPO (P3, not supported)"),
+       ("model", "atharvgaur18/actionproof-p6-adapters", "P6 adapters: GRPO continued from Dw_aug (canonical and surface arms, seeds 0-2); apply on Dw_aug seed k"),
        ("model", "atharvgaur18/actionproof-sel1-adapters", "SEL1 arms SEL and CTL (seeds 0-2), registered SEL1"),
        ("dataset", "atharvgaur18/actionproof-traces", "Episode traces, frozen splits, judge cases"),
        ("space", "atharvgaur18/actionproof-live", "Live Space (real model inference)"),
