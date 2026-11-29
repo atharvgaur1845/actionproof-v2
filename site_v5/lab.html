@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden-world laboratory · ActionProof</title>
+<meta name="description" content="Exact expected GRPO and std-free updates on a verify decision when a group of rollouts shares one hidden world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="mast-in">
+  <a class="brand" href="index.html">ActionProof <span>research instrument</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html">Overview</a>
+    <a href="lab.html" aria-current="page">Hidden-world laboratory</a>
+    <a href="evidence.html">Evidence</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="lab-head">
+  <p class="kicker"><span class="layer theory">THEORY</span></p>
+  <h1 style="max-width:none">Hidden-world laboratory</h1>
+  <p class="lede">One task, one verify decision, a group of G rollouts that all share the hidden world drawn for that
+    task. Change the worlds and watch what standard GRPO and the std-free estimator would learn.</p>
+  <div class="disclose" id="disclose"><strong>Interactive theoretical illustration, not a trained-model evaluation.</strong>
+    Every number is an exact expectation from the paper's enumeration (<code>actionproof/theory/exact.py</code>,
+    ported to <code>js/hiddenworld.js</code> and tested against it). Simplifications on this page: one binary
+    verify decision; each world is deterministic (a read always detects the fault, and repair after detection either
+    always or never works); a clean task pays 1; no exogenous noise; updates are expected (mean-field) updates of the
+    verify logit, not sampled training runs.</div>
+</section>
+
+<div class="lab">
+  <form class="controls" id="controls" aria-label="Parameters" onsubmit="return false">
+    <fieldset>
+      <legend>Presets</legend>
+      <div class="presets">
+        <button class="btn" type="button" data-preset="paper">Paper worked example</button>
+        <button class="btn" type="button" data-preset="paper1000">Worked example, rare fault × 1000</button>
+        <button class="btn" type="button" data-preset="canon">One fault, p = 0.3, c = 0.05</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="swatch" style="background:var(--world)"></span>World A: common fault</legend>
+      <div class="ctl"><label for="p1">Frequency w(A) <output id="p1o" for="p1"></output></label>
+        <input type="range" id="p1" min="0" max="0.6" step="0.01"></div>
+      <div class="ctl"><label for="L1">Loss if missed <output id="L1o" for="L1"></output></label>
+        <input type="range" id="L1" min="0" max="20" step="0.5"></div>
+      <label class="check"><input type="checkbox" id="s1"> Verifying lets the agent repair it</label>
+    </fieldset>
+    <fieldset>
+      <legend><span class="swatch" style="background:var(--world)"></span>World B: rare fault</legend>
+      <div class="ctl"><label for="p2">Frequency w(B) <output id="p2o" for="p2"></output></label>
+        <input type="range" id="p2" min="0" max="0.3" step="0.005"></div>
+      <div class="ctl"><label for="L2">Loss if missed (severity) <output id="L2o" for="L2"></output></label>
+        <input type="range" id="L2" min="0" max="20" step="0.5"></div>
+      <label class="check"><input type="checkbox" id="s2"> Verifying lets the agent repair it</label>
+      <div class="ctl"><span class="ctl-l" id="lam-l">Scale every reward in world B</span>
+        <div class="seg" role="group" aria-labelledby="lam-l" data-seg="lam">
+          <button type="button" data-v="1">×1</button><button type="button" data-v="10">×10</button>
+          <button type="button" data-v="100">×100</button><button type="button" data-v="1000">×1000</button></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Verification and training</legend>
+      <div class="ctl"><label for="c">Verification cost c <output id="co" for="c"></output></label>
+        <input type="range" id="c" min="0" max="0.5" step="0.005"></div>
+      <div class="ctl"><label for="pi">Current verify probability π <output id="pio" for="pi"></output></label>
+        <input type="range" id="pi" min="0.05" max="0.95" step="0.05"></div>
+      <div class="ctl"><span id="G-l">Group size G</span>
+        <div class="seg" role="group" aria-labelledby="G-l" data-seg="G">
+          <button type="button" data-v="2">2</button><button type="button" data-v="4">4</button>
+          <button type="button" data-v="6">6</button><button type="button" data-v="8">8</button>
+          <button type="button" data-v="12">12</button><button type="button" data-v="16">16</button></div></div>
+      <div class="ctl"><span id="law-l">How worlds are assigned to a group</span>
+        <div class="seg" role="group" aria-labelledby="law-l" data-seg="law">
+          <button type="button" data-v="shared">shared (paper)</button><button type="button" data-v="iid">independent</button></div>
+        <div class="hint">Shared: all G rollouts in one world. Independent: each rollout draws its own world.</div></div>
+      <div class="ctl"><span id="eps-l">GRPO ε in std + ε</span>
+        <div class="seg" role="group" aria-labelledby="eps-l" data-seg="eps">
+          <button type="button" data-v="0">0 (paper's example)</button><button type="button" data-v="0.0001">1e-4 (TRL)</button></div></div>
+    </fieldset>
+  </form>
+
+  <div class="out" aria-live="polite">
+    <div class="verdicts" id="verdicts"></div>
+    <section class="card" aria-labelledby="worlds-h">
+      <h3 id="worlds-h">The worlds</h3>
+      <div class="sub">Reward of one rollout in each world. β = value of verifying in that world. Contributions are each world's share of the expected update (shared law).</div>
+      <div class="tablewrap"><table class="t" id="worlds"></table></div>
+    </section>
+    <section class="card" aria-labelledby="group-h">
+      <h3 id="group-h">One group, inside one world</h3>
+      <div class="sub">Pick a world and how many of the G rollouts verify. This is one concrete group; the expected update averages over all of them.</div>
+      <div class="worldtabs seg" role="group" aria-label="World of this group" id="gw"></div>
+      <div class="ctl" style="max-width:360px"><label for="k">Rollouts that verify, k <output id="ko" for="k"></output></label>
+        <input type="range" id="k" min="0" max="8" step="1"></div>
+      <div id="group"></div>
+    </section>
+    <section class="card" aria-labelledby="curve-h">
+      <h3 id="curve-h">Expected update over the verify probability</h3>
+      <div class="sub">U(π): expected change of the verify logit per group. Above zero, training pushes towards verifying. Each panel has its own vertical scale. Ring = current π; square = where training from π settles (mean-field flow).</div>
+      <div class="two"><figure id="cv-grpo"></figure><figure id="cv-std"></figure></div>
+    </section>
+    <p class="small">Paper: Theorem 1 (the stakes cancel) and Corollary 1 (the vote), Section 3 of
+      <a href="https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v4.pdf">main_v4.pdf</a>.
+      Source of the enumeration: <a href="https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/actionproof/theory/exact.py">actionproof/theory/exact.py</a>.
+      The registered test of these predictions (TH1) is on the <a href="evidence.html#th1">evidence page</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">Static site. No model is called. Nothing on this page is sampled: the same settings always give the same numbers.</footer>
+<script src="js/hiddenworld.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActionProof: The Hidden World in the Group</title>
+<meta name="description" content="When all rollouts in a GRPO group share one hidden world, GRPO learns verification from a frequency vote, not from the value of verifying. Interactive research companion to the paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="mast-in">
+  <a class="brand" href="index.html">ActionProof <span>research instrument</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="lab.html">Hidden-world laboratory</a>
+    <a href="evidence.html">Evidence</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="q">
+  <div>
+    <p class="kicker">Research question</p>
+    <h1 id="q">When every rollout in a GRPO group shares the same hidden world, what does the agent learn about checking its work?</h1>
+    <p class="answer">Group standardisation divides out each world's scale. Under the paper's assumptions, the learned
+      verify / don't-verify decision follows a <strong>frequency-weighted vote</strong> of whether verifying helps in
+      each world, not the <strong>value</strong> of verifying. The std-free (mean-only) estimator from prior work keeps
+      the scale and follows the value.</p>
+  </div>
+  <aside>
+    <dl>
+      <dt>Paper</dt>
+      <dd><a href="https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v4.pdf">The Hidden World in the Group: How GRPO Mislearns Costly Verification in Agentic RL</a></dd>
+      <dt>Three layers on this site</dt>
+      <dd><span class="layer theory">THEORY</span> exact math &nbsp;
+          <span class="layer experiment">EXPERIMENT</span> registered tests &nbsp;
+          <span class="layer application">APPLICATION</span> the agent task</dd>
+    </dl>
+  </aside>
+</section>
+
+<section class="path" aria-labelledby="path-h">
+  <div class="path-head">
+    <h2 id="path-h">The 60-second path</h2>
+    <button class="btn" id="play" type="button" aria-pressed="false">Play (60 s)</button>
+    <span class="meta">Or use the timeline, the arrow keys, or the buttons under each panel.</span>
+  </div>
+  <div class="tl" role="tablist" aria-label="Steps of the 60-second path">
+    <button role="tab" id="t1" aria-controls="s1" aria-selected="true"><span class="t">0–10 s</span>Same reply</button>
+    <button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1"><span class="t">10–25 s</span>Shared world</button>
+    <button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1"><span class="t">25–40 s</span>Two estimators</button>
+    <button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1"><span class="t">40–55 s</span>AD-C1 result</button>
+    <button role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1"><span class="t">55–60 s</span>Explore</button>
+  </div>
+
+  <!-- step 1 -->
+  <div class="panel" role="tabpanel" id="s1" aria-labelledby="t1" tabindex="0">
+    <div class="panel-head"><span class="layer application">APPLICATION</span><span class="layer recorded">RECORDED</span></div>
+    <h2>The same tool reply hides different realities.</h2>
+    <p>A support agent issues a refund. In both episodes below the tool answers <em>success</em>. Only the database,
+      which the agent does not see unless it pays for a read-back, knows whether the refund exists.</p>
+    <div class="two" id="pair"></div>
+    <p class="small" id="pair-src"></p>
+  </div>
+
+  <!-- step 2 -->
+  <div class="panel" role="tabpanel" id="s2" aria-labelledby="t2" tabindex="0" hidden>
+    <div class="panel-head"><span class="layer theory">THEORY</span></div>
+    <h2>A group of rollouts shares one hidden world, and GRPO normalises within the group.</h2>
+    <p>GRPO samples G = 8 attempts at the <em>same</em> task, so all eight live in the same world. Here the world is a
+      rare, costly fault: 3 attempts verify and repair (reward 0.95), 5 skip and lose (reward −1). Each advantage is
+      the reward minus the group mean, divided by the group's standard deviation.</p>
+    <div id="g-strip"></div>
+    <div class="seg" role="group" aria-label="Scale of this world's rewards">
+      <button type="button" data-scale="1" aria-pressed="true">rewards × 1</button>
+      <button type="button" data-scale="1000" aria-pressed="false">rewards × 1000</button>
+    </div>
+    <p class="small" id="g-note" aria-live="polite"></p>
+  </div>
+
+  <!-- step 3 -->
+  <div class="panel" role="tabpanel" id="s3" aria-labelledby="t3" tabindex="0" hidden>
+    <div class="panel-head"><span class="layer theory">THEORY</span><span class="status illustration">exact computation</span></div>
+    <h2>Standard GRPO and std-free learn different verification.</h2>
+    <p>The paper's worked example has three worlds: no fault (68%), a common fault that verifying cannot fix (30%),
+      and a rare fault that verifying fixes (2%). Verification costs 0.05. Then the rare fault is made 1000 times
+      more costly. Expected update on the verify logit at π = 0.3, G = 8:</p>
+    <div class="tablewrap"><table class="t" id="we-table"></table></div>
+    <p class="small" id="we-note"></p>
+  </div>
+
+  <!-- step 4 -->
+  <div class="panel" role="tabpanel" id="s4" aria-labelledby="t4" tabindex="0" hidden>
+    <div class="panel-head"><span class="layer experiment">EXPERIMENT</span><span class="status supported">registered, supported</span></div>
+    <h2>AD-C1: a trained language agent, GRPO vs std-free.</h2>
+    <p id="c1-lede"></p>
+    <figure><div id="c1-chart"></div><figcaption id="c1-cap"></figcaption></figure>
+    <div class="caveat" id="c1-caveat"></div>
+  </div>
+
+  <!-- step 5 -->
+  <div class="panel" role="tabpanel" id="s5" aria-labelledby="t5" tabindex="0" hidden>
+    <div class="panel-head"><span class="layer theory">THEORY</span><span class="layer experiment">EXPERIMENT</span><span class="layer application">APPLICATION</span></div>
+    <h2>Now change the worlds yourself.</h2>
+    <p>The laboratory runs the paper's exact enumeration in your browser. The evidence page lists every registered
+      result with its status and source files.</p>
+    <div class="explore two">
+      <a href="lab.html"><strong>Hidden-world laboratory</strong><span>Set fault frequencies, stakes, cost, group size and one world's reward scale. Watch the two estimators disagree.</span></a>
+      <a href="evidence.html"><strong>Evidence explorer</strong><span>TH1, AD-C1, AD-C2, P4 and P6, with exact numbers, status and links to registrations and result files.</span></a>
+    </div>
+  </div>
+  <div class="panel-nav">
+    <button class="btn" id="prev" type="button">Previous</button>
+    <button class="btn primary" id="next" type="button">Next</button>
+  </div>
+</section>
+</main>
+<footer class="foot">Static site. No model is called. Theory numbers are computed in the browser by
+  <code>js/hiddenworld.js</code>, a tested port of <code>actionproof/theory/exact.py</code>; experiment numbers are
+  generated from the result files by <code>site_v5/build_data.py</code>.</footer>
+
+<script src="data/evidence.js"></script>
+<script src="js/hiddenworld.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
