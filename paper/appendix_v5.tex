@@ -196,6 +196,19 @@ failures; the script still completes more. It is not a learned-policy contributi
 \end{itemize}
 
 \input{tables_v4/track3}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}\toprule
+Work & What it studies (known) & What this work adds or how it differs\\\midrule
+Dr.~GRPO \citep{liu2025drgrpo} & An optimisation bias in GRPO and an unbiased variant, Dr.~GRPO. & Prior estimator, not ours. We use its std-free advantage as a reference and show what it follows when a group shares a hidden world (Proposition~\ref{prop:bern}).\\
+RLOO \citep{ahmadian2024back} & REINFORCE-style optimisation in place of PPO for learning from human feedback. & Prior estimator, not ours; an averaging-only reference in the analytical test.\\
+Within-group z-score affine invariance \citep{wang2026darkroom} & A known algebraic fact: z-scoring a group cancels a positive affine change of that group's rewards. & Not a discovery of ours. We apply it per hidden world and work out its consequence for a costly check: GRPO follows the vote, not the value (Theorem~\ref{thm:inv}, Corollary~\ref{cor:vote}).\\
+\citet{fontana-etal-2026-hidden} & Hidden objective biases of group-based RL in a unified surrogate: group weighting that biases shared-prefix gradients, AdamW interactions that reduce sensitivity to reward scaling, and momentum overshoot. & Our invariance comes from the group statistics, not the optimiser, and acts on each hidden world separately rather than on a global reward scale.\\
+\citet{sakib2026luck} & Paired rollouts that share noise schedules (tool faults, grader flips) within a group, and when pairing reduces gradient variance. & Such pairing creates the group structure studied here. We ask which decision the standardised objective prefers, not how much variance pairing removes.\\
+Calibrate-Then-Act \citep{ding2026calibratethenactcostawareexplorationllm} & Cost-aware exploration in LLM agents by giving the agent priors about latent environment state so it can reason about cost and uncertainty. & Our policy is not told the world. We characterise the training estimator's implicit objective in that case.\\
+GDPO \citep{liu2026gdpo} & Multi-reward RL: normalising each reward component separately so that distinct reward combinations keep distinct advantages. & One scalar reward. The scale that standardisation removes belongs to the shared latent world, not to a reward component.\\\bottomrule
+\end{tabular}
+\caption{Closest prior work and the difference from this paper. Fuller notes on what was read: Appendix~\ref{app4:lit}.}\label{tab:relwork}
+\end{table*}
 \section{Literature comparison: what was read}\label{app4:lit}
 Full text (2026-11-28): \citet{fontana-etal-2026-hidden} (Props.~1--3: shared-prefix weighting; AdamW invariance to
 global reward scale; momentum overshoot past the clip); \citet{bay2026grpodrgrpodapo} (Thm.~1: for binary rewards the
@@ -205,3 +218,10 @@ decompositions; no analysis of the std-normalised objective; no verification act
 \citet{ding2026calibratethenactcostawareexplorationllm} (cost as a reward discount; GRPO ``collapse[s] to a static
 test-first policy''; group construction not stated in the main text). Abstracts only: LIMBO, Evidence-Guided Recovery,
 \citet{kaynar2026toolsfailagentsfabricate}.
+
+\section{Related work: what is known and what this work adds}\label{app4:relwork}
+Table~\ref{tab:relwork} summarises the closest prior work. Each entry describes a paper only as far as its abstract
+supports. The common difference is the unit being normalised: here one scalar reward whose scale is set by a latent
+world shared by every attempt in the group, so the group is itself a hidden world with its own stake, and the question
+is what the estimator implicitly optimises when the policy is not told that world.
+
