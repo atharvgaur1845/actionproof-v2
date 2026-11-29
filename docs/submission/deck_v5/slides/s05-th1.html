@@ -1,0 +1,25 @@
+<section id="s05-th1">
+<p class="kick"><b>TEST 1 · ANALYTICAL VALIDATION (TH1)</b><span>registered before running · 731 held-out problems · 10 estimators × 10 seeds</span></p>
+<h2>The theory predicted GRPO’s decision in all 721 decided cells. Two of seven predictions did not hold.</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<table class="ev big" style="width:1180px;font-size:24px">
+<tr><th></th><th>registered prediction</th><th>result</th><th>status</th></tr>
+<tr><td class="h">H1</td><td>Theory predicts each estimator’s final policy</td><td class="r">median |error| 0.0003 · n = 731</td><td><span class="st sup">SUPPORTED</span></td></tr>
+<tr><td class="h">H2</td><td>Theory predicts GRPO’s learned decision</td><td class="r">721 / 721</td><td><span class="st sup">SUPPORTED</span></td></tr>
+<tr><td class="h">H3</td><td>Shared groups: GRPO follows the vote</td><td class="r">152 / 152 · 77 / 77 vote ≠ value</td><td><span class="st sup">SUPPORTED</span></td></tr>
+<tr><td class="h">H4</td><td>Independent groups: always-verify is unstable</td><td class="r">67 / 69 · CI [0.928, 1.000]</td><td><span class="st sup">SUPPORTED</span></td></tr>
+<tr><td class="h">H5</td><td>Std-free follows the value</td><td class="r">661 / 661</td><td><span class="st sup">SUPPORTED</span></td></tr>
+<tr class="miss"><td class="h c-nos">H6</td><td>GRPO’s loss within 0.01 of std-free’s</td><td class="r">53 / 75 = 0.707 (needed 0.90)</td><td><span class="st nos">NOT SUPPORTED</span></td></tr>
+<tr class="unt"><td class="h" style="color:#55585E">H7</td><td>Mix vs Dirichlet twins differ as predicted</td><td class="r">3 eligible pairs (needed 10)</td><td><span class="st unt">UNTESTABLE</span></td></tr>
+</table>
+<div class="col grow" style="gap:30px">
+<div class="stat rule-l"><span class="v">5 of 7</span><span class="l">registered predictions supported; one not supported, one untestable. Both reported.</span></div>
+<div class="stat rule-l grpo"><span class="v c-grpo">77 / 77</span><span class="l">cells where vote and value disagree: GRPO followed the vote every time</span></div>
+<div class="col rule-l desc" style="gap:6px"><p class="sm" style="font-weight:600">Picks the value-optimal action, all 731 cells <span class="st desc">REGISTERED-DESCRIPTIVE</span></p>
+<p class="sm"><span class="c-grpo num">0.596</span> <span class="mut">GRPO [0.561, 0.632]</span> · <span class="c-free num">0.970</span> <span class="mut">std-free [0.956, 0.982]</span></p></div>
+</div>
+</div>
+<p class="xs mut" style="margin-top:auto;max-width:1600px">Exact simulation of the decision (not LLM training), trained by code independent of the derivation. H6: GRPO reached the right decision, but slowly (explanation post hoc).</p>
+<p class="src"><span>PREREGISTRATION_TH1.md · results/theory/th1_heldout_summary.json (H1–H7, descriptive.*.agrees_bayes_cell) · paper Table 1</span><span class="pg">5 / 10</span></p>
+<aside>Before running anything we registered seven predictions on 731 held-out problems: fault types, severities up to 30 times, repair and detection rates, false alarms, group sizes 2 to 16, all four group laws. The headline is H2 and H3: the theory predicts GRPO's learned decision in all 721 cells that have a clear answer, and in the 77 cells where the vote and the value disagree, GRPO followed the vote in all 77. Then the two that did not hold, said plainly: H6, that GRPO would lose little against std-free, failed, 53 of 75 against a 90 percent bar. H7 could not be tested: only 3 eligible twin pairs against 10 required. Descriptively, GRPO picks the value-optimal action in about 60 percent of cells, std-free in 97.</aside>
+</section>

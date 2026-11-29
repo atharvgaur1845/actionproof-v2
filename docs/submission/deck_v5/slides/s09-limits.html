@@ -1,0 +1,18 @@
+<section id="s09-limits">
+<p class="kick"><b>WHAT FAILED · WHAT THIS DOES NOT SHOW</b></p>
+<h2>Where the evidence is thin, and what did not work.</h2>
+<div class="lim">
+<div class="it"><h3>GRPO arm is degenerate (AD-C1) <span class="st warn">LIMIT</span></h3><p>All 5 GRPO runs equal the warm start under greedy decoding; p = 0.016 is the test’s floor, not five independent wins.</p></div>
+<div class="it desc"><h3>A script beats the learned agent <span class="st desc">DESCRIPTIVE</span></h3><p>TXN v1 (440 locked tasks): scripted reconciliation B4 0.864 verified completion vs learned agent D 0.724 (seed 0).</p></div>
+<div class="it desc"><h3>TXN v1 validity limits <span class="st desc">POST-HOC AUDIT</span></h3><p>A read-free same-key double send reaches 308 of 440 verified completions; the duplicate metric counts injected duplicates.</p></div>
+<div class="it"><h3>Free reads: removing the std did not help <span class="st nos">NOT SUPPORTED</span></h3><p>P3: 0.813 vs 0.819, −0.007 [−0.013, −0.001]. Fits the theory (no cost, nothing for the vote to lose), but the explanation is post hoc.</p></div>
+<div class="it unt"><h3>Scope <span class="st unt">LIMIT</span></h3><p>One simulator, one model family; cost test one run per arm; vote exact only for one decision with deterministic rewards. Not a new optimiser: std-free is Dr. GRPO.</p></div>
+<div class="it desc" style="border-left-color:var(--sup)"><h3>Transfer is an SFT result <span class="st sup">REGISTERED · SUPPORTED</span></h3><p>P4 randomised demonstrations, warm start only (3 seeds, sampled VSC): renamed tools 0.137 → 0.741; unseen workflow 0.268 → 0.842. Not shown after GRPO.</p></div>
+<div class="it unt" style="grid-column:1 / span 2"><h3>P6: GRPO continuation from the P4 warm start <span class="st unt">FIRST EVALUATION INVALID</span></h3>
+<p>The first registered evaluation merged the RL adapters onto the raw base model instead of the warm start (merge bug, disclosed in PREREGISTRATION_P6_ADDENDUM4.md). Its numbers are not a P6 result.</p>
+<p id="p6-status" class="pending" style="margin-top:6px">P6 corrected evaluation: [PENDING — integrator fills from docs/P6_RESULTS.md / results/p6 once the corrected run is analysed]</p></div>
+</div>
+<p class="xs mut" style="margin-top:auto">Next (no trained-model results yet): TXN v2, the ATK1 attack suite, RG3 and a self-healing loop.</p>
+<p class="src"><span>results/{ad/c1_summary, txn/stats__txn_test, audit/txn_validity, p3/p3_summary, p4/p4_summary}.json · PREREGISTRATION_P6_ADDENDUM4.md</span><span class="pg">9 / 10</span></p>
+<aside>This slide is part of the result, not a footnote. The GRPO arm of the main comparison did not move, so its p-value is the floor of the test. On the transaction benchmark, a hand-written reconciliation script still beats our learned agent, 0.864 to 0.724, and our own audit found that a read-free same-key double send gets 308 of 440 verified completions, so the benchmark is weaker than designed. In the free-read setting, removing the standard deviation did not help, which fits the theory but was explained after the fact. Everything is one simulator and one model family, and we do not propose an optimiser. Transfer to renamed tools and an unseen workflow is a supervised warm-start result. Finally P6: the first evaluation was invalid, because the evaluated models were merged onto the raw base instead of the warm start. We disclosed it; the corrected evaluation result is shown here only once it exists.</aside>
+</section>

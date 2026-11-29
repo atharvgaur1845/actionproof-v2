@@ -1,0 +1,38 @@
+<section id="s04-theorem">
+<p class="kick"><b>THE RESULT</b><span>paper/main_v4.tex §3 · statements copied verbatim</span><span class="st math">MATH · PROOF IN APPENDIX</span></p>
+<h2>The stakes cancel; what is left is a vote.</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:1010px;gap:22px">
+<div class="thm"><p class="hd">Theorem 1 <span class="mut" style="font-weight:400">(the stakes cancel)</span></p>
+<p>Under the shared group law and as <span class="m">ε</span> → 0, GRPO’s expected update does not change if the rewards inside any one world are rescaled by a positive factor and shifted, separately for each world. This holds for any policy and any episode structure. With <span class="m">ε</span> &gt; 0 it holds up to a factor <span class="m">λ<span class="hat">σ</span></span>/(<span class="m">λ<span class="hat">σ</span></span> + <span class="m">ε</span>).</p></div>
+<div class="thm" style="border-top-color:var(--grpo)"><p class="hd">Corollary 1 <span class="mut" style="font-weight:400">(the vote)</span></p>
+<p>Under the shared law, if each world’s rewards are deterministic (no chance in detection or repair), GRPO’s update on the verify probability has the sign of <span class="V">V</span> = Σ<sub><span class="m">z</span></sub> <span class="m">w</span>(<span class="m">z</span>) sgn <span class="m">β<sub>z</sub></span> at every <span class="m">π</span>, exactly at finite group size.</p></div>
+<div class="thm" style="border-top-color:var(--free);padding:18px 30px"><p class="hd" style="font-size:24px">Contrast, Proposition 1 <span class="mut" style="font-weight:400">(under aliasing, independence, exchangeability)</span></p>
+<p style="font-size:24px">The std-free update equals (<span class="m">G</span> − 1)<span class="m">π</span>(1 − <span class="m">π</span>)<span class="m">ΔQ</span> under every group law. It always follows the value.</p></div>
+</div>
+<div class="col grow" style="gap:22px">
+<div class="defs">
+<span class="k">z</span><span>a group’s hidden world; unseen by the agent</span>
+<span class="k">w(z)</span><span>how often world <i>z</i> occurs</span>
+<span class="k">π</span><span>probability that the agent verifies</span>
+<span class="k">β<sub>z</sub></span><span>how much better verifying is than not, in world <i>z</i></span>
+<span class="k">ΔQ</span><span>value of verifying, Σ<sub>z</sub> w(z) β<sub>z</sub></span>
+<span class="k V" style="font-size:23px">V</span><span>the vote, Σ<sub>z</sub> w(z) sgn β<sub>z</sub></span>
+<span class="k">A<sub>i</sub></span><span>GRPO advantage (R<sub>i</sub> − R̄)/(<span class="hat">σ</span> + ε); std-free keeps R<sub>i</sub> − R̄</span>
+<span class="k"><span class="hat">σ</span>, ε</span><span>group std; ε = 10<sup>−4</sup> (TRL default)</span>
+<span class="k">λ</span><span>the positive rescaling factor of one world’s rewards</span>
+</div>
+<div class="panel" style="padding:22px 26px">
+<p class="mono xs mut" style="margin-bottom:10px">WORKED EXACT CASE (slide 2 worlds)<br>c = 0.05 · G = 8 · π = 0.3 · ε = 0 · shared</p>
+<table class="ev" style="font-size:22px">
+<tr><th>rare fault’s stakes</th><th>× 1</th><th>× 1000</th></tr>
+<tr><td class="c-grpo" style="font-weight:600">GRPO expected update</td><td class="r c-grpo">−2.961</td><td class="r c-grpo">−2.961</td></tr>
+<tr><td class="c-free" style="font-weight:600">std-free expected update</td><td class="r c-free">−0.015</td><td class="r c-free">+57.3</td></tr>
+<tr><td>value ΔQ</td><td class="r">−0.010</td><td class="r">+38.95</td></tr>
+</table>
+</div>
+</div>
+</div>
+<p class="src"><span>paper/main_v4.tex (thm:inv, cor:vote, prop:bern) · worked case: results/theory/scan.json, severity.rescale_witness <span class="st math">MATH</span></span><span class="pg">4 / 10</span></p>
+<aside>Read the theorem in words: under the shared law, rescaling or shifting the rewards of any one hidden world, separately, does not change GRPO's expected update; with the TRL epsilon it holds up to a small factor. The corollary is the vote: with deterministic rewards inside each world, the sign of GRPO's update on the verify probability is the sign of the frequency-weighted count of worlds where verifying helps. The proposition is the contrast: the std-free update is proportional to the value under every group law. Then the worked case, exact computation: making the rare fault 1000 times more costly leaves GRPO's update at minus 2.961 and moves the std-free update from minus 0.015 to plus 57.3. Caveats to say aloud: the vote is exact only with deterministic rewards per world; the language agent's repair is random, so for it we test derived predictions, not the theorem itself. And this is not a new optimiser: std-free is Dr. GRPO.</aside>
+</section>

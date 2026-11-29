@@ -1,0 +1,86 @@
+/* ActionProof deck v5: theory-first. One palette, one figure language.
+   Semantic colours (used identically in text, chips and SVG):
+   --world  hidden state / hidden world       (ochre)
+   --obs    observed behaviour, tool replies  (graphite)
+   --grpo   standard GRPO                     (vermilion)
+   --free   std-free / mean-only estimator    (teal)
+   --sup    registered-supported evidence     (green)
+   --nos    registered-not-supported / failed (maroon)
+   --unt    registered-untestable             (grey)
+   --desc   descriptive / exploratory         (slate, outlined) */
+:root {
+  --paper:#F7F5F0; --paper2:#EFECE4; --card:#FFFFFF; --ink:#15171B; --mut:#575B63; --faint:#8C9096; --rule:#D8D3C8;
+  --world:#A8741A; --world-t:#F3E6CC; --obs:#4A4F57;
+  --grpo:#C2462A; --grpo-t:#F6DED6; --free:#1B6B76; --free-t:#D5E9EB;
+  --sup:#2F6E3E; --sup-t:#DCEBDD; --nos:#8B2525; --nos-t:#F1DADA; --unt:#7A7D83; --unt-t:#E7E7E7; --desc:#4B5B70;
+}
+section { width:1920px; height:1080px; padding:104px 128px 120px 128px; background:var(--paper); color:var(--ink);
+  font-family:'Inter', 'Helvetica Neue', Arial, sans-serif; font-size:30px; line-height:1.38; display:flex; flex-direction:column;
+  box-sizing:border-box; position:relative; overflow:hidden; }
+section.ink { background:#15171B; color:#F2EFE8; }
+.kick { font-family:'JetBrains Mono', monospace; font-size:21px; letter-spacing:0.5px; color:var(--mut); margin:0 0 22px 0; display:flex; gap:28px; }
+.kick b { color:var(--ink); font-weight:600; }
+.ink .kick, .ink .kick b { color:#B9B5AC; }
+h1 { font-family:'Source Serif 4', Georgia, serif; font-weight:600; font-size:84px; line-height:1.06; letter-spacing:-1px; margin:0; }
+h2 { font-family:'Source Serif 4', Georgia, serif; font-weight:600; font-size:58px; line-height:1.1; letter-spacing:-0.5px; margin:0 0 34px 0; max-width:1560px; }
+h3 { font-family:'Inter', Arial, sans-serif; font-weight:600; font-size:28px; line-height:1.25; margin:0 0 8px 0; }
+p { margin:0; }
+.lede { font-size:32px; color:var(--mut); max-width:1300px; }
+.mut { color:var(--mut); } .faint { color:var(--faint); }
+.sm { font-size:24px; } .xs { font-size:20px; }
+.mono { font-family:'JetBrains Mono', monospace; }
+.num { font-family:'JetBrains Mono', monospace; font-weight:600; }
+.serif { font-family:'Source Serif 4', Georgia, serif; }
+.row { display:flex; gap:56px; } .col { display:flex; flex-direction:column; gap:18px; } .grow { flex:1; }
+.c-world { color:var(--world); } .c-grpo { color:var(--grpo); } .c-free { color:var(--free); } .c-obs { color:var(--obs); }
+.c-sup { color:var(--sup); } .c-nos { color:var(--nos); }
+/* source line: every slide */
+.src { position:absolute; left:128px; right:128px; bottom:44px; font-family:'JetBrains Mono', monospace; font-size:17px;
+  color:var(--faint); border-top:1px solid var(--rule); padding-top:12px; display:flex; justify-content:space-between; gap:40px; }
+.ink .src { border-top-color:#33363C; color:#8C9096; }
+.pg { color:var(--mut); }
+/* evidence status chips: never merged */
+.st { display:inline-block; font-family:'JetBrains Mono', monospace; font-size:17px; font-weight:600; letter-spacing:0.3px;
+  padding:4px 10px 3px 10px; border-radius:3px; white-space:nowrap; vertical-align:middle; }
+.st.sup { background:var(--sup-t); color:var(--sup); }
+.st.nos { background:var(--nos-t); color:var(--nos); }
+.st.unt { background:var(--unt-t); color:#55585E; }
+.st.desc { background:transparent; color:var(--desc); box-shadow:inset 0 0 0 1.5px var(--desc); }
+.st.math { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
+.st.warn { background:var(--grpo); color:#fff; }
+/* panels */
+.panel { background:var(--card); border:1px solid var(--rule); padding:26px 30px; }
+.rule-l { border-left:4px solid var(--ink); padding-left:22px; }
+.rule-l.grpo { border-left-color:var(--grpo); } .rule-l.free { border-left-color:var(--free); } .rule-l.world { border-left-color:var(--world); }
+.rule-l.nos { border-left-color:var(--nos); } .rule-l.unt { border-left-color:var(--unt); } .rule-l.desc { border-left-color:var(--desc); }
+.stat { display:flex; flex-direction:column; gap:4px; }
+.stat .v { font-family:'Source Serif 4', Georgia, serif; font-weight:600; font-size:64px; line-height:1; }
+.stat .l { font-size:22px; color:var(--mut); }
+/* theorem boxes */
+.thm { background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--ink); padding:24px 30px; }
+.thm .hd { font-family:'Source Serif 4', Georgia, serif; font-weight:600; font-size:28px; margin-bottom:8px; }
+.thm p { font-family:'Source Serif 4', Georgia, serif; font-size:27px; line-height:1.42; }
+.m { font-family:'Source Serif 4', Georgia, serif; font-style:italic; }
+.defs { display:grid; grid-template-columns:auto 1fr; column-gap:18px; row-gap:6px; font-size:21px; color:var(--mut); }
+.defs .k { font-family:'Source Serif 4', Georgia, serif; font-style:italic; color:var(--ink); font-size:23px; }
+/* evidence matrix */
+table.ev { border-collapse:collapse; width:100%; font-size:24px; }
+table.ev th { text-align:left; font-family:'JetBrains Mono', monospace; font-size:17px; font-weight:600; color:var(--mut);
+  border-bottom:2px solid var(--ink); padding:8px 12px; }
+table.ev td { border-bottom:1px solid var(--rule); padding:9px 12px; vertical-align:middle; }
+table.ev td.h { font-family:'JetBrains Mono', monospace; font-weight:600; width:56px; }
+table.ev td.r { font-family:'JetBrains Mono', monospace; white-space:nowrap; }
+table.ev tr.miss td { background:#FBF3F1; }
+table.ev tr.unt td { background:#F3F3F2; }
+/* limits list */
+.lim { display:grid; grid-template-columns:1fr 1fr; column-gap:56px; row-gap:24px; }
+.lim .it { border-left:4px solid var(--nos); padding-left:20px; display:flex; flex-direction:column; gap:4px; }
+.lim .it.desc { border-left-color:var(--desc); } .lim .it.unt { border-left-color:var(--unt); }
+.lim .it p { font-size:23px; color:var(--mut); }
+.lim .it h3 { font-size:26px; margin:0; display:flex; gap:14px; align-items:center; }
+.pending { border:2px dashed var(--unt); background:#F3F3F2; padding:10px 14px; font-family:'JetBrains Mono', monospace; font-size:20px; color:#55585E; }
+.links .mono { font-size:22px; }
+.hat { position:relative; display:inline-block; }
+.hat::after { content:"^"; position:absolute; left:0.12em; top:-0.42em; font-size:0.75em; font-style:normal; }
+.V { font-family:'Source Serif 4', Georgia, serif; font-style:italic; font-weight:600; }
+table.ev.big td { padding:13px 12px; }
