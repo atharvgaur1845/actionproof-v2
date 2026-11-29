@@ -15,7 +15,7 @@ system.
 
 ## 0. Which paper is the main submission, and what does it claim? (2026-11-28)
 
-The main research paper is `paper/main_v4.pdf` (*The Hidden World in the Group*); the practical paper
+The main research paper is `paper/main_v5.pdf` (*The Hidden World in the Group*); the practical paper
 `paper/actionproof_main.pdf` describes the instrument it uses. The claim is narrow: when the rollouts of a GRPO group
 share an unobserved environment state, group-local standardisation removes state-specific stakes, so a costly
 verification decision follows a vote of signs rather than the value gap. It is exact under stated assumptions (shared
@@ -318,7 +318,7 @@ failed to run in the job environment, and no result is claimed from it.
 
 *Revised 2026-11-28: the theory paper is now the main research paper (see Q0); the text below records why it was
 first kept separate.*
-- **What it is.** `paper/main_v4.pdf` (source `paper/main_v4.tex`; earlier draft `paper/archive/main_v3.pdf`) is
+- **What it is.** `paper/main_v5.pdf` (source `paper/main_v4.tex`; earlier draft `paper/archive/main_v3.pdf`) is
   the theory paper "The Hidden World in the Group". It analyses GRPO when a group's rollouts
   share one hidden fault state. Its own registered evidence is TH1 and AD-C1.
 - **Why it is separate.**

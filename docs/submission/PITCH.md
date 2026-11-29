@@ -11,7 +11,7 @@ Three lengths of the same story. They follow the thesis of `README.md`, `docs/su
 
 ---
 
-## Main story, 60 seconds (2026-11-28; the research paper `paper/main_v4.pdf`)
+## Main story, 60 seconds (2026-11-28; the research paper `paper/main_v5.pdf`)
 
 > ActionProof began by measuring whether agents verify their own writes. It revealed something about how we train
 > them. In GRPO, the rollouts of one task usually share one hidden world: the same database, the same silent fault.

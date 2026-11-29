@@ -1,7 +1,7 @@
 # ActionProof
 
-> **Main research paper (2026-11-28): [The Hidden World in the Group: How GRPO Mislearns Costly Verification in
-> Agentic RL](paper/main_v4.pdf)** ([source](paper/main_v4.tex), [evidence ledger](paper/EVIDENCE_LEDGER_V4.md),
+> **Main research paper (2026-11-29): [The Hidden World in the Group: How GRPO Mislearns Costly Verification in
+> Agentic RL](paper/main_v5.pdf)** ([source](paper/main_v5.tex); earlier version [main_v4.pdf](paper/main_v4.pdf), [evidence ledger](paper/EVIDENCE_LEDGER_V4.md),
 > [decisions](paper/RESEARCH_DECISIONS_V4.md)).
 > When the rollouts of a GRPO group share an unobserved environment state (one fault plan, one database snapshot),
 > group-local reward standardisation removes the state-specific stakes: a costly verification decision then follows a
@@ -13,6 +13,8 @@
 > while the std-free agent reads more as reads get cheaper. No new optimiser is claimed. The rest of this README describes the **instrument** that paper uses: the ActionProof benchmark, the
 > trained recovery agent and the live demo ([practical paper](paper/actionproof_main.pdf)).
 
+> **Slides:** [theory-first deck (PDF)](docs/submission/ActionProof_deck_v5.pdf) · [speaker notes](docs/submission/deck_v5/SPEAKER_NOTES.md) · [3-minute script](docs/submission/deck_v5/SCRIPT_3MIN.md) · [evidence map for every slide number](docs/submission/deck_v5/EVIDENCE_MAP.md)
+
 **The instrument: training small agents to reconcile transactions when “ok” does not mean it happened.** A payment tool can answer
 “ok” to a payment that never happened, or time out on one that did. ActionProof is a benchmark of such ambiguous
 writes (TXN, 440 locked tasks) and a trained 3.35B Cohere agent that must tell committed, missing, partial and
@@ -21,7 +23,9 @@ from the simulator’s final state, and the agent’s report is checked against 
 procurement simulator (ProcureSim); nothing touches a real payment system.
 
 > **Judge’s 60-second path**
-> 1. **See the failure and the trained agent, live.** Open the
+> 1. **See the failure and the trained agent, live.** (If the live Space shows as paused, its GPU hosting is not
+>    currently funded: use the [replay Space](https://huggingface.co/spaces/atharvgaur18/actionproof), which holds the
+>    recorded runs.) Open the
 >    [live Space](https://huggingface.co/spaces/atharvgaur18/actionproof-live) and press Run: judge mode is
 >    preselected (Task 0004, Reality C, a phantom payment). The left column is a script that trusts the reply: it sees
 >    ok and reports done. The right column is a live call to the trained agent: it reads the payment back, finds none,
@@ -83,7 +87,7 @@ procurement simulator (ProcureSim); nothing touches a real payment system.
 
 **Status (2026-11-28).**
 - The submission is branch `submission-candidate` (the repository's default branch). The submitted paper is
-  `paper/main_v4.pdf`.
+  `paper/main_v5.pdf`.
 - Video: https://github.com/atharvgaur1845/actionproof-v2/releases/tag/video-v4 · slides: `docs/submission/ActionProof_deck.pdf`.
 - Internal working notes (`research_audit/`) are not part of the submission branch. Paths to them in older documents
   refer to the git history (commit `055767e`). The clean-room logs moved to `docs/reproducibility/cleanroom/`.
@@ -319,7 +323,7 @@ What the supported tests show, and what they do not (scope from `PREREGISTRATION
 | Dw_aug warm starts (P4, seeds 0 to 2) | https://huggingface.co/atharvgaur18/actionproof-warmstart-dwaug |
 | SEL1 adapters (SEL and CTL, seeds 0 to 2; registered SEL1) | https://huggingface.co/atharvgaur18/actionproof-sel1-adapters |
 | Episode traces, frozen splits, judge cases | https://huggingface.co/datasets/atharvgaur18/actionproof-traces |
-| **Submitted paper** (main research paper) | `paper/main_v4.pdf` (source `paper/main_v4.tex`, `paper/appendix_v4.tex`) |
+| **Submitted paper** (main research paper) | `paper/main_v5.pdf` (source `paper/main_v4.tex`, `paper/appendix_v4.tex`) |
 | Video (3:40: real live run on the L4 Space, then the research result; captions burned in) | https://github.com/atharvgaur1845/actionproof-v2/releases/tag/video-v4 (source and `.srt` in `docs/submission/video/`) |
 | Slides (PDF, 12 slides) | `docs/submission/ActionProof_deck.pdf` |
 | Supporting technical report on the instrument (benchmark, agent, demo) | `paper/actionproof_main.pdf` |

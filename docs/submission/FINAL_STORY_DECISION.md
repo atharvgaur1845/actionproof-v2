@@ -2,7 +2,7 @@
 
 **Revision 2026-11-28 (evening): the theory paper becomes the main research paper.** This supersedes the table
 below where they conflict; the earlier decision is kept as written for the record.
-- **Main paper:** `paper/main_v4.pdf`, *The Hidden World in the Group: How GRPO Mislearns Costly Verification in
+- **Main paper:** `paper/main_v5.pdf`, *The Hidden World in the Group: How GRPO Mislearns Costly Verification in
   Agentic RL* (story E, rebuilt). Thesis: when the rollouts of a GRPO group share an unobserved environment state,
   group-local standardisation removes state-specific stakes, and a costly verification decision follows a vote of
   signs instead of the value gap. Evidence: exact theory with stated assumptions, the registered 731-cell TH1 testbed

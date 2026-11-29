@@ -7,7 +7,7 @@ the value back.
 **Links (everything in one place).**
 [HF collection: every model, adapter, dataset and Space](https://huggingface.co/collections/atharvgaur18/actionproof-everything-lexsi-2026-track-3-6b0b3bda152727794d53e5a3)
 · [live demo](https://huggingface.co/spaces/atharvgaur18/actionproof-live)
-· [paper (PDF)](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v4.pdf)
+· [paper (PDF)](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v5.pdf)
 · [code](https://github.com/atharvgaur1845/actionproof-v2/tree/submission-candidate)
 · [the paper's adapters](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
 · [episodes, splits and results](https://huggingface.co/datasets/atharvgaur18/actionproof-traces/tree/main/hidden_world)
@@ -340,7 +340,7 @@ stored):
   site https://huggingface.co/spaces/atharvgaur18/actionproof.
 - **Video / slides.** https://github.com/atharvgaur1845/actionproof-v2/releases/tag/video-v4 and
   [`docs/submission/ActionProof_deck.pdf`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/submission/ActionProof_deck.pdf).
-- **Paper.** [`paper/main_v4.pdf`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v4.pdf) (6 + 6 format).
+- **Paper.** [`paper/main_v5.pdf`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v5.pdf) (6 + 6 format).
 
 ## Documentation and reproduction
 
