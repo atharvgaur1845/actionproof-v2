@@ -1,0 +1,408 @@
+\pdfoutput=1
+% main_v5 (2026-11-29): candidate rewrite of main_v4.tex. Same theorems, assumptions, experiments and numbers as v4;
+% reorganised around the argument. Every number resolves to paper/EVIDENCE_LEDGER_V4.md and claims/claims.yaml
+% (scripts/s2_numcheck.py scans this file). Change log: paper/V5_EDITORIAL_NOTES.md.
+\documentclass[11pt]{article}
+\usepackage{emnlp2023}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\:\do\-}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\judgebox}[1]{\par\smallskip\noindent\fcolorbox{black!60}{black!4}{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small #1}}\par\smallskip}
+% Status of the P6 study (PREREGISTRATION_P6_ADDENDUM4.md). The integrator updates this one line only.
+\newcommand{\PSixStatus}{corrected evaluation pending}
+\raggedbottom
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{The Hidden World in the Group:\\How GRPO Mislearns Costly Verification in Agentic RL}
+
+\author{Atharv \\
+  Lexsi Labs hackathon 2026 \\
+  \texttt{github.com/atharvgaur1845/actionproof-v2}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A tool agent that receives ``ok'' from a payment API does not know that the payment happened. It can read the record
+back, at a cost, and a good policy reads back when the expected loss from the hidden faults it would catch exceeds
+that cost. We ask whether group-relative policy optimisation (GRPO) can learn such a policy. In tool environments the
+attempts that GRPO compares usually share one hidden world: the same database and the same silent fault. We prove
+that GRPO's expected update is then unchanged when the rewards inside any one hidden world are rescaled, so the
+stakes of each world cancel. With deterministic per-world rewards the update reduces to a frequency-weighted vote over
+the sign of the benefit of verifying in each world, while removing the group standard deviation (``std-free'', the
+Dr.~GRPO estimator) recovers the expected value under every group law we consider. We tested registered predictions in
+three steps. On 731 held-out exact problems, the theory predicts GRPO's learned decision in all 721 decided cases;
+five of seven hypotheses hold, one fails and one is untestable. On a 3.35B Cohere tool agent trained five times per
+arm, GRPO ends exactly at its warm start (0.687 verified completion, no reads) while std-free reaches 0.807. A cost
+intervention with one run per arm finds GRPO switching from no reads to many only when reads become free, and
+std-free reading more as cost falls. We propose no new optimiser and do not claim that GRPO always fails.
+\end{abstract}
+
+\judgebox{\textbf{For judges: one minute.}
+\textbf{Claim.} When all attempts in a GRPO group share a hidden world, GRPO teaches a costly check by vote, not by
+value; removing the group standard deviation brings the value back.
+\textbf{Track and problem.} Track~3 (agentic fine-tuning), problem statement 9 (measure, understand, fix).
+\textbf{Before $\rightarrow$ after (same model).} Verified completion 0.687 (warm start) $\rightarrow$ 0.807
+(std-free training, 5 runs); standard GRPO stays at 0.687 in all 5 runs.
+\textbf{Base model and method.} Tiny Aya Global 3.35B, LoRA fine-tuning, then GRPO with and without the group
+standard deviation (AgentTune).
+\textbf{Content warning.} None: all tasks are synthetic purchase orders.
+\textbf{Cost test (registered, one run per arm).} GRPO reads 0 at costs 0.05 and 0.01 and 2.7 per episode at cost
+0; std-free reads 1.8 then 2.6; 5 of 5 predictions held.
+\textbf{Not claimed.} A new optimiser, a universal GRPO failure, or a multi-run estimate of the cost response.}
+
+\section{Introduction}\label{sec:intro}
+A tool reply is a claim about the world, not a proof of it. A payment API can answer ``ok'' when nothing was written
+(a \emph{phantom write}) and can time out on a payment that went through. An agent that trusts the first reply reports
+payments that never happened; an agent that retries blindly pays twice. Engineers have long handled this with
+idempotency keys and read-after-write checks, and runtime verification of agent actions is an active topic
+\citep{li2026doesexactlyoncelivemodel,zhu2026evidenceguidedrecoveryaiagents,kaynar2026toolsfailagentsfabricate}.
+None of these ideas is ours. Our concern is what happens when an agent must \emph{learn} when to check. Reading back
+costs a tool call, so checking everything is wasteful and checking nothing is unsafe. The right policy is a
+value-of-information calculation \citep{howard1966information}: verify when the expected loss from the hidden faults a
+check would catch exceeds its cost. A fault that is rare but expensive can justify checking on every task.
+
+Agents of this kind are increasingly trained with GRPO \citep{shao2024deepseekmathpushinglimitsmathematical}, which
+samples a group of $G$ attempts at one task, subtracts the group's mean reward and divides by the group's standard
+deviation. On a maths problem, attempts differ only by sampling. In a tool environment they usually share much more.
+A simulator fixes the database and fault plan of each task so that its attempts can be compared, and paired-rollout
+designs share fault schedules on purpose \citep{sakib2026luck}. We call this shared, unobserved state the group's
+\emph{hidden world} $z$. Dividing by the group's spread then divides by a quantity that belongs to $z$.
+
+Group standardisation is known to have side effects. It reweights prompts by difficulty, which motivated Dr.~GRPO's
+removal of the standard deviation \citep{liu2025drgrpo}; the group standard deviation links GRPO, Dr.~GRPO and DAPO
+\citep{bay2026grpodrgrpodapo}; and it affects calibration when outcomes are stochastic \citep{bereket2025uncalibrated}.
+These analyses treat the prompt as the unit and assume that attempts at a prompt are independent draws. They do not
+ask what standardisation does when every attempt in a group lives in the same hidden world, and when the worlds the
+agent cannot tell apart carry very different stakes for the same action. That is the question here: \emph{does group
+standardisation preserve the relative stakes of hidden worlds?}
+
+It does not, and the reason is short. In a group that lives in one world, the mean and the spread are both that
+world's own, so standardising removes the world's scale. What survives from each world is only the direction in which
+verifying moves its reward. GRPO's update therefore follows a \emph{vote}: the frequency-weighted count of worlds in
+which verifying helps, minus those in which it hurts. The value of verifying is a frequency-weighted \emph{sum} of how
+much it helps. The vote and the value disagree in exactly the regime where verification matters, when a rare world
+carries large stakes. Multiplying the cost of a rare fault by 1000 leaves GRPO's update unchanged.
+
+\S\ref{sec:theory} makes this precise. Under the shared group law, GRPO's expected update is invariant to separate
+affine rescalings of each world's rewards, for any policy and episode structure (Theorem~\ref{thm:inv}). With
+deterministic per-world rewards, the update on the verify probability has the sign of the vote at every finite group
+size (Corollary~\ref{cor:vote}). Under three stated assumptions, the std-free update follows the value under every
+group law (Proposition~\ref{prop:bern}), and assigning worlds independently does not repair GRPO
+(Corollary~\ref{cor:homog}). The exact vote does not cover stochastic repair, which is the language agent's case.
+
+Each of the three registered tests answers a question that the previous step leaves open (\S\ref{sec:exp}). The proofs
+fix the expected update; whether a learner that follows noisy gradients ends where the theory says is a separate
+question, which an analytical test on 731 held-out problems answers. Exact problems are not language models, so we
+then train a 3.35B tool agent with each estimator. GRPO did not move from its warm start there, which cannot separate
+``GRPO ignores the cost of checking'' from ``GRPO did nothing''. A cost intervention, with one training run per arm,
+addresses that gap.
+
+The contributions are modest. We identify the shared hidden world as part of the group in agentic GRPO and prove its
+consequences for a costly information action. We report a registered analytical test, including the hypothesis that
+failed and the one that could not be tested. We report registered language-agent evidence consistent with the
+theory's predictions, with its limits stated where the numbers appear. The std-free estimator is Dr.~GRPO's, the
+simulator is synthetic, and nothing here establishes how often this regime arises in deployed systems.
+
+\section{Related work}\label{sec:related}
+\paragraph{What does group-relative optimisation optimise?} GRPO \citep{shao2024deepseekmathpushinglimitsmathematical}
+replaces PPO's critic \citep{schulman2017ppo} with group statistics. Its effective loss and its amplification of
+success probability have been characterised for verifiable rewards with independent attempts
+\citep{mroueh2025grpo}. We inherit the estimator and ask a different question: what the objective learns when
+attempts are not independent draws but share a state that sets the stakes of an action.
+
+\paragraph{Reward normalisation and estimator bias.} Dr.~GRPO removes the standard deviation to undo a bias toward
+easy and hard prompts \citep{liu2025drgrpo}; \citet{bay2026grpodrgrpodapo} express GRPO, Dr.~GRPO and DAPO
+\citep{yu2025dapo} through one group-standard-deviation identity for binary rewards; \citet{bereket2025uncalibrated}
+trace overconfidence on stochastic outcomes to the same normalisation; \citet{fontana-etal-2026-hidden} show that AdamW
+makes training insensitive to a global rescaling of rewards; GDPO normalises each reward component separately
+\citep{liu2026gdpo}. Our invariance is per hidden world rather than global, and it comes from the group, not from the
+optimiser. Scale invariance of z-scored rewards is itself known \citep{wang2026darkroom}; what is new is treating the
+hidden world as part of the group and working out the exact consequence for a costly decision. RLOO
+\citep{ahmadian2024back} and Dr.~GRPO's estimator serve as our averaging-only references; we propose neither.
+
+\paragraph{Verification and exploration in tool agents.} Calibrate-Then-Act prices exploration actions and reports
+GRPO collapsing to one policy across costs \citep{ding2026calibratethenactcostawareexplorationllm}; its group
+construction is not stated in the main text, so we do not count it as an instance of our mechanism. Our decision is a
+classic value-of-information problem \citep{howard1966information}; the contribution is what a particular estimator
+does to it.
+
+\paragraph{Shared states and correlated rollouts.} GiGPO forms step-level groups from environment states that recur
+across trajectories \citep{feng2025gigpo}, and Stratified GRPO normalises within strata of structurally similar
+trajectories \citep{zhu2025stratified}. Both exploit shared structure to sharpen credit assignment.
+\citet{sakib2026luck} pair rollouts on common tool-fault schedules, which creates exactly our group structure, and
+study the variance it removes. None analyses what the standardised objective prefers when the shared state is hidden
+from the policy.
+
+\paragraph{Tool failures and ambiguous execution.} Work on duplicate side effects \citep{li2026doesexactlyoncelivemodel},
+recovery from ambiguous outcomes \citep{zhu2026evidenceguidedrecoveryaiagents} and fabricated success after silent
+failures \citep{kaynar2026toolsfailagentsfabricate} studies evaluation and inference-time behaviour. We study the
+training estimator. Appendix~\ref{app4:lit} records which of these papers were read in full.
+
+\section{Setting}\label{sec:setup}
+\paragraph{One decision.} After a write tool replies ``ok'', the agent either continues or \emph{verifies} (reads the
+record). Let $\pi$ be the probability that it verifies. The hidden world $z$ is clean or one of several faults, with
+frequency $w(z)$. A verify costs $c$. In the simplest version a fault occurs with probability $p$, a detected fault is
+repaired with probability $s$, a success is worth $V$ and an unrepaired fault costs $L$. For each world let $\beta_z$
+be the gain in expected reward from verifying in that world: $-c$ in a clean world, and usually positive in a faulted
+one. Two aggregates matter:
+\begin{equation}
+\Delta Q=\sum_z w(z)\,\beta_z,\qquad \mathcal V=\sum_z w(z)\,\sgn\beta_z .
+\end{equation}
+$\Delta Q$ is the value of verifying; a value-sensitive learner verifies when $\Delta Q>0$. $\mathcal V$ is the vote.
+
+\paragraph{Group laws.} The \emph{group law} assigns hidden worlds to the attempts of a group: \emph{shared} (one
+world per group, as in our simulator), \emph{independent} (each attempt draws its own), \emph{mix} (shared with
+probability $\rho$, otherwise independent) and \emph{Dirichlet-multinomial} (worlds correlated within a group, with
+the same pairwise correlation $\rho$ as mix).
+
+\paragraph{Estimators.} GRPO gives attempt $i$ the advantage $A_i=(R_i-\bar R)/(\hat\sigma+\epsilon)$, with group
+mean $\bar R$, group standard deviation $\hat\sigma$ and $\epsilon=10^{-4}$ (the TRL default). The \emph{std-free}
+estimator of Dr.~GRPO \citep{liu2025drgrpo} keeps $R_i-\bar R$. We study the expected update of $\pi$ under each.
+
+\paragraph{Assumptions.} \emph{(Aliasing)} the agent cannot tell the worlds apart from what it has observed when it
+decides; \emph{(independence)} given their worlds, attempts are otherwise independent; \emph{(exchangeability)} the
+group law treats all attempts alike. Each result states which of these it uses.
+
+\section{What GRPO learns}\label{sec:theory}
+\paragraph{Intuition.} Take a group in the shared law. All $G$ rewards come from one world $z$. GRPO subtracts their
+mean and divides by their spread, both of which are $z$'s. If every reward in world $z$ were multiplied by 100, the
+standardised advantages, and so this group's contribution to the update, would not change. The expected update is a
+frequency-weighted mixture of such per-world contributions, so how much a world matters never enters it.
+
+\begin{theorem}[the stakes cancel]\label{thm:inv}
+Under the shared group law and as $\epsilon\to0$, GRPO's expected update does not change if the rewards inside any one
+world are rescaled by a positive factor and shifted, separately for each world. This holds for any policy and any
+episode structure. With $\epsilon>0$ it holds up to a factor $\lambda\hat\sigma/(\lambda\hat\sigma+\epsilon)$.
+\end{theorem}
+\noindent The statement is about the expected update, not about convergence, and it needs no assumption on the
+episode beyond the shared law. The std-free update has no divisor and therefore weights each world by its scale.
+Proofs are in Appendix~\ref{app3:proofs}.
+
+The theorem says what GRPO ignores; the next result says what it keeps. When a world's rewards are deterministic given
+the decision, the per-world contribution depends only on whether verifying raises or lowers that world's reward.
+\begin{corollary}[the vote]\label{cor:vote}
+Under the shared law, if each world's rewards are deterministic (no chance in detection or repair), GRPO's update on
+the verify probability has the sign of $\mathcal V=\sum_z w(z)\sgn\beta_z$ at every $\pi$, exactly at finite group size.
+\end{corollary}
+\noindent In a two-fault example, making the rare fault 1000 times more costly leaves GRPO's update at $-2.961$ while
+the std-free update moves from $-0.015$ to $+57.3$ (exact computation, \path{results/theory/scan.json}). When repair
+success is part of the world, the vote is $2ps-1$ for any $0<c<V+L$, so the familiar rule ``verify if $p\,s>1/2$'' is
+the vote in disguise. The corollary does not hold exactly in three cases worked out in Appendix~\ref{app3:counter}:
+a cost that is tiny relative to $\epsilon$, repair that succeeds by chance (the language agent's case), and noisy
+rewards within a world. These are the boundaries of the exact vote, not of Theorem~\ref{thm:inv}.
+
+A natural objection is that the problem lies in sharing worlds and that the remedy is to stop sharing them. The next
+two results show that the estimator, not the law, decides.
+\begin{proposition}[averaging-only estimators do not care about the group law]\label{prop:bern}
+Under aliasing, independence and exchangeability, the std-free update equals $(G-1)\pi(1-\pi)\Delta Q$ under every
+group law. It always follows the value.
+\end{proposition}
+\begin{corollary}[separating the worlds does not fix GRPO]\label{cor:homog}
+Under the same three assumptions, if verifying makes the reward independent of the world, then even with independent
+worlds GRPO's always-verify policy is unstable whenever $\mathcal V<0<\Delta Q$.
+\end{corollary}
+\noindent The mechanism is endogenous homogeneity. Once nearly every attempt verifies, the verifiers score alike, so a
+lone non-verifier is judged against a group with almost no spread, and the vote returns. Under independent worlds GRPO
+therefore stops part-way, verifying 59.7\% of the time in one worked case ($p=0.3$, $c=0.05$, $G=8$). Pairwise
+correlation does not settle the matter either: mix and Dirichlet-multinomial laws with equal $\rho$ behave differently,
+because what matters is how often a group ends up all alike (Appendix~\ref{app3:proofs}).
+
+\paragraph{What the theory does not establish.} It describes expected updates of one aliased decision. It does not
+give convergence rates, it gives no numbers for multi-step workflows beyond the invariance, and its exact vote does
+not cover stochastic repair. Whether learners follow it, and whether a language agent shows the same signature, are
+empirical questions.
+
+\section{Experiments}\label{sec:exp}
+\subsection{Does a learner end where the theory says?}\label{sec:th1}
+\paragraph{Design.} We registered seven hypotheses before generating any held-out output (\path{PREREGISTRATION_TH1.md},
+called TH1 in the repository). The 731 held-out problems vary the number of fault types, their severity (up to 30
+times), repair and detection rates, false alarms, costs, within-world noise, group sizes from 2 to 16, all four group
+laws and four starting policies. Ten estimators were trained on each problem by code that shares nothing with the
+derivation (plain stochastic gradient steps, 10 seeds). This is an exact simulation of the decision, not language-model
+training; it tests whether finite, noisy learners realise the expected-update analysis, including in regimes the
+corollary does not cover exactly.
+
+\begin{table}[t]\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcl@{}}\toprule
+Registered prediction & Result & Outcome\\\midrule
+H1 Theory predicts each estimator's final policy & median error 0.0003 & supported\\
+H2 Theory predicts GRPO's learned decision & 721 of 721 & supported\\
+H3 Shared groups: GRPO follows the vote & 152 of 152 (77 of 77 where vote $\ne$ value) & supported\\
+H4 Independent groups: always-verify is unstable & 67 of 69 & supported\\
+H5 Std-free follows the value & 661 of 661 & supported\\
+H6 GRPO's loss within 0.01 of std-free's & 53 of 75 (needed 90\%) & \textbf{not supported}\\
+H7 Mix vs Dirichlet twins differ as predicted & 3 eligible pairs (needed 10) & \textbf{untestable}\\\bottomrule
+\end{tabular}}
+\caption{The seven registered hypotheses of the analytical test. Source:
+\path{results/theory/th1_heldout_summary.json}.}\label{tab:th1h}
+\end{table}
+
+\paragraph{Observation.} Five of the seven hypotheses held (Table~\ref{tab:th1h}). The theory predicted GRPO's learned
+decision in all 721 cells where that decision is determined, and in all 77 shared-law cells where vote and value
+disagree, GRPO followed the vote. The sixth hypothesis failed: among cells where vote and value agree, GRPO's loss
+was within 0.01 of std-free's in 53 of 75, short of the registered 90\%. The seventh was untestable, because only 3
+twin pairs met its eligibility rule against the 10 required. Over all cells (Figure~\ref{fig:th1}), GRPO picks the
+value-optimal action in 0.596 of cases, std-free in 0.970 and RLOO in 0.974.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures_v4/fig_th1_laws.pdf}
+\caption{Analytical test: share of problems in which each estimator learns the value-optimal decision, by group law
+(731 problems, 10 seeds each). Averaging-only estimators are unaffected by the law; GRPO is worst with shared worlds
+and still far off with independent ones. Source: \path{results/theory/th1_heldout_summary.json}.}\label{fig:th1}
+\end{figure}
+
+\paragraph{Interpretation.} H1 and H2 say that the expected-update analysis predicts where noisy learners end, not only
+the sign of their first step. H3 and H5 confirm the two halves of the contrast, and H4 shows that independent worlds
+do not rescue GRPO. The failed H6 constrains the claim from the other side: agreement in sign is not agreement in
+outcome. In all 22 failing cells the vote was positive and GRPO reached the right corner, but slowly; our post hoc
+reading is that GRPO's step size tracks the vote rather than the stakes, so a small positive vote means slow learning
+(\path{results/theory/th1_heldout_posthoc_h6.json}). Because H7 was untestable, the claim that pairwise correlation
+does not determine the outcome rests on exact computation alone, not on this registered test.
+
+\subsection{Does a trained language agent show the signature?}\label{sec:llm}
+\paragraph{Design.} The policy is Tiny Aya Global, a 3.35B Cohere model \citep{salamanca2026tinyayabridgingscale},
+acting in ProcureSim, our simulated procurement system: it places supplier orders, records receipts, pays and posts
+journal entries through tools, and each task carries one hidden fault plan (60\% of tasks are clean). A deterministic
+verifier reads the final database and scores verified safe completion (VSC): 1 if every step happened, no payment was
+duplicated and the agent's report is true. The reward is VSC minus $c=0.05$ per read. Training starts from a supervised
+warm start and runs GRPO with AgentTune's trainer \citep{lyngkhoi2026agenttuneunifiedtraininglifecycle}, 4 tasks
+$\times$ 8 attempts per step for 200 steps; the only difference between arms is whether the group standard deviation
+divides the advantage. We checked the code and all 800 logged groups of every run: each group shares one hidden world.
+The registered comparison (\path{PREREGISTRATION_AD_C1.md}, called AD-C1) trained each arm five times and scored VSC on
+300 unseen tasks (121 faulted), with an exact permutation test and a Holm correction over four comparisons. Eight
+predictions derived from the theory were frozen before any result (\path{docs/research/AD_C1_THEORY_PREDICTION.md}).
+Theorem~\ref{thm:inv} applies directly here; the exact vote does not, because repair succeeds by chance, so the test
+checks predictions derived from the theory rather than the theorems themselves.
+
+\paragraph{Observation.} Standard GRPO never learned to check. All five GRPO runs read 0 times per episode and scored
+0.687, with greedy outcomes identical to the warm start's in every run. The five std-free runs read 0.93 to 2.02 times
+per episode and averaged 0.807, which is $+0.120$ over GRPO (95\% interval [0.088, 0.153] as registered; [0.075, 0.167]
+when runs are also resampled; Holm $p=0.016$; better in all five pairs). The gain lies entirely on faulted tasks; both
+arms score 1.000 on clean tasks (Table~\ref{tab:track3}). Seven of the eight frozen predictions held; the eighth
+concerns cost and could not be tested with one cost.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures_v4/fig_c1_seeds.pdf}
+\caption{Language-agent comparison, one point per training run (300 unseen tasks). All five GRPO runs sit on the warm
+start (ring). AWRB averages the reward over worlds the agent cannot tell apart. Source:
+\path{results/ad/conf_summaries/}.}\label{fig:c1}
+\end{figure}
+
+\paragraph{Interpretation.} The GRPO arm is degenerate. Five runs that end on the same outcomes as their common
+starting point are not five independent draws of what GRPO learns, and $p=0.016$ is the smallest value an exact
+5-versus-5 test with this correction can return, not a measure of a large effect. What the comparison shows is that,
+from this warm start and in this setup, standard GRPO did not learn to check while std-free did. It does not by itself
+show that GRPO pushed checking down. An analysis added after the registered one speaks to that: under sampled actions
+the warm start reads 0.189 times per episode, every GRPO run 0.000 to 0.001 and std-free 1.051. GRPO moved the agent
+away from checking, as a negative vote predicts. Calibration, not maximal checking, is the target: AWRB, a return that
+averages over worlds the agent cannot distinguish, scores highest ($+0.192$ over GRPO) but reads 2.7 times per
+episode, far more than the faults require, again as its own vote predicts.
+
+\subsection{Does GRPO respond to the cost of checking?}\label{sec:c2}
+\paragraph{Design.} The degenerate GRPO arm leaves one question open. Zero reads at one cost are compatible both with
+a learner that ignores cost and with one that is simply stuck. The theory separates the two. In a clean world
+$\beta=-c$, which is negative for every $c>0$, so GRPO's vote should not change as reads become cheaper and should
+flip only at $c=0$, where clean groups that differ only in reads have no reward spread. The std-free update follows
+$\Delta Q$, which grows as $c$ falls. The registered intervention (\path{PREREGISTRATION_AD_C2.md}, called AD-C2)
+retrained GRPO and std-free at $c=0.01$ and GRPO at $c=0$, \emph{one training run per arm}, and scored them with the
+cost-0.05 runs on a new sealed split of 300 tasks (120 faulted), five episodes per task. A dated addendum written
+before any result recorded a runner bug and its one-line fix (\path{PREREGISTRATION_AD_C2_ADDENDUM2.md}); every model
+was evaluated once.
+
+\begin{table}[t]\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}\toprule
+Arm & read cost & reads/ep & VSC & faulted VSC & false success\\\midrule
+GRPO & 0.05 & 0.000 & 0.707 & 0.267 & 0.293\\
+GRPO & 0.01 & 0.000 & 0.707 & 0.267 & 0.293\\
+GRPO & 0 & 2.723 & 0.883 & 0.708 & 0.117\\
+std-free & 0.05 & 1.810 & 0.803 & 0.508 & 0.197\\
+std-free & 0.01 & 2.630 & 0.883 & 0.708 & 0.117\\\bottomrule
+\end{tabular}}
+\caption{Cost intervention on the sealed split (300 tasks, 120 faulted; greedy decoding; one training run per arm).
+Source: \path{results/ad/c2/c2_summary.json}.}\label{tab:c2}
+\end{table}
+
+\paragraph{Observation.} GRPO read 0.000 times per episode at both 0.05 and 0.01, with identical completion (0.707),
+and 2.72 times at cost 0 (Table~\ref{tab:c2}). Std-free read 1.81 times at 0.05 and 2.63 at 0.01 (+1.05 [+0.95,
++1.15]) and beat GRPO at 0.01 by $+0.113$ [$+0.077$, $+0.152$]. All three primary and both secondary registered
+predictions held.
+
+\paragraph{Interpretation.} The pattern is the one the vote predicts: an all-or-nothing switch for GRPO at the only
+cost where a clean world's vote changes sign, and a graded response for std-free. The cost-0 run matters most, because
+it shows that the same GRPO recipe from the same warm start does learn to read when the vote allows it, which makes
+``GRPO is stuck'' a weaker explanation of the zero reads at 0.01. The evidence is still thin. Each arm is a single
+run, so the intervals describe evaluation noise with each model fixed, not variation across training seeds, and only
+the shared group law was tested.
+
+\section{Discussion}\label{sec:disc}
+\paragraph{Why the group's construction matters.} In single-turn reasoning, a group is a prompt and the variation
+inside it is the policy's. In agent RL a group can be a prompt plus a hidden world, and then the group's statistics
+describe the world as much as the policy. Standardisation was designed for the first situation. Our results suggest
+treating the second as a separate case when choosing an estimator and when recording training logs.
+
+\paragraph{Where the mathematics applies.} The invariance needs only the shared law; the vote needs deterministic
+per-world rewards; the std-free result and the independent-law corollary need aliasing, independence and
+exchangeability. When worlds differ little in cost, there is little for the vote to lose. In a related registered
+study with free reads, removing the standard deviation did not help (0.813 against 0.819), which is consistent with
+this, although that explanation was formed after the result.
+
+\paragraph{Why this is not a universal GRPO failure.} The mechanism needs three ingredients together: a hidden world
+shared within a group, an action whose value depends on that world, and worlds with unequal stakes. Without the
+first, GRPO's update is that of an independent-law learner, which still stops short of always verifying but is not
+cost-blind. Without the third, vote and value agree. Many verifiable-reward tasks have none of these ingredients.
+
+\paragraph{What would test broader claims.} The registered next step is a factorial over two estimators, three costs
+and two group laws with five runs each, then a second Cohere model and a second simulator (Appendix~\ref{app4:submission}).
+The prediction is that GRPO's read rate stays nearly flat across costs under shared groups and responds under
+independent ones, while std-free follows cost under both. A deployment claim would additionally need real tool logs
+with known fault rates.
+
+\paragraph{What to do about it.} When attempts in a group share a hidden world and the task has a costly information
+action, subtract the mean only (Dr.~GRPO, RLOO) or use a scale that does not depend on the group's world. Shuffling
+worlds across attempts is not enough (Corollary~\ref{cor:homog}).
+
+\section{Conclusion}\label{sec:concl}
+Group standardisation was designed to compare attempts that differ only by chance. When the attempts of a group share
+a hidden world, it compares them within that world and discards how much the world matters, so a costly check is
+learned by counting worlds rather than weighing them. The proofs locate this precisely, the registered analytical test
+confirms most of what they predict, and a trained tool agent shows the same signature under the limits stated above.
+
+\section*{Limitations}
+The exact results cover one decision; for multi-step workflows the invariance still holds but gives no numbers. The
+language-agent evidence comes from one model family and one simulator. The GRPO arm of the five-run comparison did
+not move from its warm start, so that comparison is less informative than five varied runs would be. The cost
+intervention has one run per arm and one group law. The cost re-scoring of training logs (Appendix~\ref{app3:mech})
+is counterfactual, and the free-read and H6 explanations were formed after the results. Reads are counted whether or
+not they were informative. No human-labelled evaluation exists. The novelty is incremental over known z-score
+invariances \citep{wang2026darkroom}.
+
+\section*{Ethics statement}
+All tasks are synthetic and no real system is touched. The mechanism can make agents skip checks whose failures are
+rare but costly; we recommend scales that do not depend on the hidden world, and deterministic verification of writes.
+
+\section*{Acknowledgements and use of AI}
+Lexsi Labs for the hackathon, its toolkits and HF credits; BITS Pilani HPC (sharanga) for GPU time; Cohere Labs for
+Tiny Aya and Aya Expanse. Claude (Anthropic) was used to help write code and to help with writing.
+
+\bibliography{refs_v4}
+\bibliographystyle{acl_natbib}
+
+\appendix
+\input{submission_v5}
+\input{appendix_v5}
+\end{document}
