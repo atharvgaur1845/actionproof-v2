@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence explorer · ActionProof</title>
+<meta name="description" content="Registered tests behind the ActionProof paper: TH1, AD-C1, AD-C2, P4 and P6, with exact numbers, status and source files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="mast-in">
+  <a class="brand" href="index.html">ActionProof <span>research instrument</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html">Overview</a>
+    <a href="lab.html">Hidden-world laboratory</a>
+    <a href="evidence.html" aria-current="page">Evidence</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="lab-head">
+  <p class="kicker"><span class="layer experiment">EXPERIMENT</span></p>
+  <h1 style="max-width:none">Evidence explorer</h1>
+  <p class="lede">Each result below states its status, its size, and its caveat, and links to the registration, the
+    result file and the paper section on GitHub (branch <code>submission-candidate</code>). The numbers on this page
+    are generated from those result files by <code>site_v5/build_data.py</code>.</p>
+  <p class="meta">Jump to: <a href="#th1">TH1</a> · <a href="#adc1">AD-C1</a> · <a href="#adc2">AD-C2</a> ·
+    <a href="#p4">P4</a> · <a href="#p6">P6</a></p>
+</section>
+
+<section class="ev" id="th1" aria-labelledby="th1-h">
+  <div class="ev-head"><h2 id="th1-h">TH1: does the theory predict what the update rule learns?</h2>
+    <span class="layer theory">THEORY</span> <span class="status supported" id="th1-status"></span></div>
+  <p class="small" id="th1-kind"></p>
+  <div class="bignums" id="th1-nums"></div>
+  <div class="tablewrap"><table class="t" id="th1-table"></table></div>
+  <ul class="links" id="th1-links"></ul>
+</section>
+
+<section class="ev" id="adc1" aria-labelledby="adc1-h">
+  <div class="ev-head"><h2 id="adc1-h">AD-C1: a trained language agent, GRPO vs std-free</h2>
+    <span class="layer experiment">EXPERIMENT</span> <span class="status supported">registered, confirmatory, supported</span></div>
+  <div class="ev-grid">
+    <div>
+      <p id="adc1-lede"></p>
+      <div class="bignums" id="adc1-nums"></div>
+      <div class="caveat" id="adc1-caveat"></div>
+      <ul class="links" id="adc1-links"></ul>
+    </div>
+    <div class="tablewrap"><table class="t" id="adc1-table"></table></div>
+  </div>
+</section>
+
+<section class="ev" id="adc2" aria-labelledby="adc2-h">
+  <div class="ev-head"><h2 id="adc2-h">AD-C2: does the agent respond to the cost of checking?</h2>
+    <span class="layer experiment">EXPERIMENT</span> <span class="status descriptive">registered, one seed per arm</span></div>
+  <div class="ev-grid">
+    <div>
+      <p id="adc2-lede"></p>
+      <figure><div id="adc2-chart"></div><figcaption id="adc2-cap"></figcaption></figure>
+    </div>
+    <div>
+      <div class="tablewrap"><table class="t" id="adc2-table"></table></div>
+      <div class="caveat" id="adc2-caveat"></div>
+      <ul class="links" id="adc2-links"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="ev" id="p4" aria-labelledby="p4-h">
+  <div class="ev-head"><h2 id="p4-h">P4: does a broader warm start transfer to new tools and workflows?</h2>
+    <span class="layer application">APPLICATION</span> <span class="status supported">registered, supported</span></div>
+  <div class="ev-grid">
+    <div>
+      <p id="p4-lede"></p>
+      <div class="caveat"><strong>Scope.</strong> This is a supervised (SFT) warm-start result. No RL is involved, and it
+        does not test GRPO or the std-free estimator.</div>
+      <ul class="links" id="p4-links"></ul>
+    </div>
+    <div class="tablewrap"><table class="t" id="p4-table"></table></div>
+  </div>
+</section>
+
+<section class="ev" id="p6" aria-labelledby="p6-h">
+  <div class="ev-head"><h2 id="p6-h">P6: RL from the broader warm start with randomised tool surfaces</h2>
+    <span class="layer experiment">EXPERIMENT</span> <span class="status invalid">first evaluation invalid</span></div>
+  <p id="p6-status"><strong>Status:</strong> first evaluation invalid (disclosed); corrected evaluation pending.</p>
+  <p>P6 asks whether continuing RL from the P4 warm start, with randomised tool names, beats RL on the canonical tool
+    names on the renamed-tool split, without losing the warm start's workflow transfer. The first registered
+    evaluation merged the trained adapters onto the raw base model instead of the warm-start model, so it did not
+    evaluate the models the design specifies. Its numbers are not results and are not shown here. The corrected
+    evaluation keeps the registered design and hypotheses unchanged.</p>
+  <ul class="links" id="p6-links"></ul>
+</section>
+</main>
+<footer class="foot">Status labels: <span class="status supported">supported</span> the registered decision rule was met;
+  <span class="status unsupported">not supported</span> it was not; <span class="status unsupported">untestable</span>
+  too few eligible cases under the registered rule; <span class="status descriptive">one seed per arm</span> intervals
+  cover evaluation uncertainty only; <span class="status invalid">invalid</span> withdrawn by erratum.</footer>
+<script src="data/evidence.js"></script>
+<script src="js/common.js"></script>
+<script src="js/evidence.js"></script>
+</body>
+</html>

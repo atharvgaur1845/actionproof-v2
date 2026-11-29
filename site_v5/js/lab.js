@@ -130,6 +130,8 @@
     var a = HW.groupTable(M.pb, gw, kSel, st.G, "grpo", st.eps), s = HW.groupTable(M.pb, gw, kSel, st.G, "nostd", st.eps);
     var box = $("group");
     box.innerHTML = "";
+    box.className = "groupwrap";
+    box.style.setProperty("--n", st.G);
     var big = Math.max.apply(null, a.rewards.map(Math.abs)) >= 100;
     function row(label, vals, fmt) {
       var r = h("div", { class: "adv-row" }, [h("span", { text: label })]);
