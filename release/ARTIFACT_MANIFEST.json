@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-11-29T14:47Z",
+ "generated_utc": "2026-11-29T15:33Z",
  "code": {
   "repository": "https://github.com/atharvgaur1845/actionproof-v2",
   "branch": "submission-candidate",
-  "commit": "9915055f272be6c00ccb574cc029fd7c90eae6e8",
+  "commit": "4434b33c0b4d4e006794bba4e9163e1592e3c7d6",
   "dirty": false
  },
  "licence": {
@@ -74,6 +74,15 @@
    "what": "Dn, no-std GRPO (P3, not supported)",
    "revision": "4748fd9e08be4486e7f157b5b40aa026f61d85bc",
    "last_modified": "2026-11-27T05:15:07.000Z",
+   "status": "public",
+   "license": "cc-by-nc-4.0",
+   "base_model": "CohereLabs/tiny-aya-global"
+  },
+  "atharvgaur18/actionproof-hidden-world-adapters": {
+   "kind": "model",
+   "what": "Main paper (hidden world): AD-C1 warm start, GRPO s0-4, std-free s0-4, AWRB s0-4, AWRBN s0-4; AD-C2 GRPO c=0, GRPO c=0.01, std-free c=0.01 (one run each)",
+   "revision": "0957c3aa021d0a13cb4a21800f11c502e996f21d",
+   "last_modified": "2026-11-29T07:35:46.000Z",
    "status": "public",
    "license": "cc-by-nc-4.0",
    "base_model": "CohereLabs/tiny-aya-global"
@@ -176,6 +185,31 @@
   }
  },
  "results": {
+  "results/theory/th1_heldout_summary.json": {
+   "sha256": "d0517de66721152bbcc73d7fdd73e7044490bd5ac7ba825188ab23b5c50836ad",
+   "status": "PREREGISTRATION_TH1.md",
+   "script": "scripts/theory/th1_report.py"
+  },
+  "results/theory/th1_heldout_posthoc_h6.json": {
+   "sha256": "509ac680392c7463ff4b45e3d91c9b47ad27c059c748ee4f0c493be0103908da",
+   "status": "post hoc (H6 explanation), not registered",
+   "script": "scripts/theory/th1_posthoc_h6.py"
+  },
+  "results/theory/scan.json": {
+   "sha256": "2505fc4d69d68cdb4365257aa13a402d5e207c57197b2303e528dea90a6568ec",
+   "status": "exact enumeration (paper worked examples)",
+   "script": "scripts/theory/scan.py"
+  },
+  "results/ad/c1_summary.json": {
+   "sha256": "bd53d2e7d59e1db383bc608f3234ae07699697c71a90347f2c0613be34717547",
+   "status": "PREREGISTRATION_AD_C1.md",
+   "script": "scripts/ad/c1_stats.py"
+  },
+  "results/ad/c2/c2_summary.json": {
+   "sha256": "9c76596a014f4c8f370955d3d202067f41fdc983b95c559d3ec3040144816c38",
+   "status": "PREREGISTRATION_AD_C2.md (one training run per arm)",
+   "script": "scripts/ad/c2_stats.py"
+  },
   "results/p1/p1_summary.json": {
    "sha256": "5c03d44018518e6f7b6509b745da9b45b1824395012a56223502851e6ef12445",
    "status": "PREREGISTRATION_P1.md",
@@ -244,7 +278,7 @@
  },
  "not_released": [
   "P5 SFT models on Tiny Aya Fire, Water, Earth and Aya Expanse 8B (results and episodes only)",
-  "P2 and AD-C1 adapters (cluster only)"
+  "P2 adapters (cluster only); AD-C1/AD-C2 adapters are released in atharvgaur18/actionproof-hidden-world-adapters"
  ],
  "collection": {
   "url": "https://huggingface.co/collections/atharvgaur18/actionproof-final-round-stage-2-6b090c4faec34bf64ccdb0f0",
