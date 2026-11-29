@@ -21,6 +21,9 @@
 \citation{lyngkhoi2026agenttuneunifiedtraininglifecycle}
 \citation{bhattacharjee2026curatorkitdatacuration}
 \citation{arora2026auditkitunifiedevaluationspine}
+\citation{seth2026circuitkitcircuitdiscovery}
+\citation{lyngkhoi2026aligntunemodulartoolkitposttraining}
+\citation{seth2026safetuneunifiedfaithfullibrary}
 \newlabel{fig:c1}{{2}{4}{Test~2, one point per training run (300 unseen tasks). All five GRPO runs sit on the warm start (ring). AWRB is an alternative return that averages over worlds the agent cannot tell apart. Source: \path {results/ad/conf_summaries/}}{figure.caption.15}{}}
 \newlabel{tab:c2}{{2}{4}{Test 3 on the sealed split (300 tasks, 120 faulted; greedy decoding; one training run per arm). Source: \path {results/ad/c2/c2_summary.json}}{table.caption.19}{}}
 \newlabel{sec:kits}{{6}{4}{Toolkits, models, data and metrics}{section.6}{}}
@@ -45,18 +48,24 @@
 \bibcite{kaynar2026toolsfailagentsfabricate}{{8}{2026}{{Kaynar et~al.}}{{Kaynar, Yan, and Kingsford}}}
 \bibcite{li2026doesexactlyoncelivemodel}{{9}{2026}{{Li}}{{}}}
 \bibcite{liu2025drgrpo}{{10}{2025}{{Liu et~al.}}{{Liu, Chen, Li, Qi, Pang, Du, Lee, and Lin}}}
-\bibcite{lyngkhoi2026agenttuneunifiedtraininglifecycle}{{11}{2026}{{Lyngkhoi et~al.}}{{Lyngkhoi, Gupta, Vats, Kadiyala, Sankarapu, and Seth}}}
-\bibcite{sakib2026luck}{{12}{2026}{{Sakib}}{{}}}
-\bibcite{salamanca2026tinyayabridgingscale}{{13}{2026}{{Salamanca et~al.}}{{Salamanca, Abagyan, D'souza, Khairi, Mora, Dash, Aryabumi, Rajaee, Mofakhami, Sahu, Euyang, Prince, Smith, Lin, Locatelli, Hooker, Kocmi, Gomez, Zhang, Blunsom, Frosst, Pineau, Ermis, Üstün, Kreutzer, and Fadaee}}}
-\bibcite{shao2024deepseekmathpushinglimitsmathematical}{{14}{2024}{{Shao et~al.}}{{Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, and Guo}}}
-\bibcite{wang2026darkroom}{{15}{2026}{{Wang}}{{}}}
-\bibcite{zhu2026evidenceguidedrecoveryaiagents}{{16}{2026}{{Zhu et~al.}}{{Zhu, Chen, Wang, and Wang}}}
+\bibcite{lyngkhoi2026aligntunemodulartoolkitposttraining}{{11}{2026{a}}{{Lyngkhoi et~al.}}{{Lyngkhoi, Chawla, Seth, Avaiya, Bhattacharjee, Khandoga, Yuan, and Sankarapu}}}
+\bibcite{lyngkhoi2026agenttuneunifiedtraininglifecycle}{{12}{2026{b}}{{Lyngkhoi et~al.}}{{Lyngkhoi, Gupta, Vats, Kadiyala, Sankarapu, and Seth}}}
+\bibcite{sakib2026luck}{{13}{2026}{{Sakib}}{{}}}
+\bibcite{salamanca2026tinyayabridgingscale}{{14}{2026}{{Salamanca et~al.}}{{Salamanca, Abagyan, D'souza, Khairi, Mora, Dash, Aryabumi, Rajaee, Mofakhami, Sahu, Euyang, Prince, Smith, Lin, Locatelli, Hooker, Kocmi, Gomez, Zhang, Blunsom, Frosst, Pineau, Ermis, Üstün, Kreutzer, and Fadaee}}}
+\bibcite{seth2026circuitkitcircuitdiscovery}{{15}{2026{a}}{{Seth et~al.}}{{Seth, Gosalia, Kasliwal, and Sankarapu}}}
+\bibcite{seth2026safetuneunifiedfaithfullibrary}{{16}{2026{b}}{{Seth et~al.}}{{Seth, Sadhu, Kaushal, and Sankarapu}}}
+\bibcite{shao2024deepseekmathpushinglimitsmathematical}{{17}{2024}{{Shao et~al.}}{{Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, and Guo}}}
+\bibcite{wang2026darkroom}{{18}{2026}{{Wang}}{{}}}
+\bibcite{zhu2026evidenceguidedrecoveryaiagents}{{19}{2026}{{Zhu et~al.}}{{Zhu, Chen, Wang, and Wang}}}
 \bibstyle{acl_natbib}
 \newlabel{app4:submission}{{A}{6}{Submission details, in the hackathon template's order}{appendix.A}{}}
+\citation{seth2026circuitkitcircuitdiscovery}
+\citation{lyngkhoi2026aligntunemodulartoolkitposttraining}
+\citation{seth2026safetuneunifiedfaithfullibrary}
 \newlabel{app3:impl}{{B}{7}{Implementation facts the theory relies on}{appendix.B}{}}
 \newlabel{app3:proofs}{{C}{8}{Statements and proofs}{appendix.C}{}}
 \newlabel{tab:thr3}{{3}{8}{Smallest fault rate at which the expected update at $\pi =0.3$, $G=8$ is positive (\path {results/theory/scan.json})}{table.caption.55}{}}
-\newlabel{app3:counter}{{D}{8}{Counterexamples}{appendix.D}{}}
+\newlabel{app3:counter}{{D}{9}{Counterexamples}{appendix.D}{}}
 \newlabel{app3:th1}{{E}{9}{Test 1 (TH1): held-out analytical testbed}{appendix.E}{}}
 \newlabel{app3:mech}{{F}{9}{Language-agent mechanism diagnostics}{appendix.F}{}}
 \newlabel{app3:c1}{{G}{9}{Test 2 (AD-C1): the language-agent comparison}{appendix.G}{}}
@@ -68,9 +77,9 @@
 \citation{sakib2026luck}
 \citation{ding2026calibratethenactcostawareexplorationllm}
 \citation{kaynar2026toolsfailagentsfabricate}
-\newlabel{tab:est}{{4}{10}{TH1 held-out, 731 cells, 10 seeds per cell, synthetic trainer (not language-model runs) (\path {results/theory/th1_heldout_summary.json}, \texttt {descriptive}). Mean regret is dominated by high-severity cells}{table.caption.59}{}}
 \newlabel{app4:est}{{K}{10}{Test 1: all ten estimators}{appendix.K}{}}
 \newlabel{app4:practical}{{L}{10}{The practical ActionProof study (context)}{appendix.L}{}}
 \newlabel{app4:lit}{{M}{10}{Literature comparison: what was read}{appendix.M}{}}
+\newlabel{tab:est}{{4}{11}{TH1 held-out, 731 cells, 10 seeds per cell, synthetic trainer (not language-model runs) (\path {results/theory/th1_heldout_summary.json}, \texttt {descriptive}). Mean regret is dominated by high-severity cells}{table.caption.59}{}}
 \newlabel{tab:track3}{{5}{11}{Track 3 metrics for the AD-C1 arms (descriptive; means over seeds, greedy decoding, 300 unseen \texttt {cw\_conf} tasks: 121 faulted, 179 clean; range over seeds in brackets). Eval seconds are wall time for the whole batched split on one GPU, not per-request latency. Batch-1 latency was measured on the same Tiny Aya Global base with a LoRA adapter (40 ProcureSim dev episodes): warm start 2.44\,s per episode (p95 3.05\,s), database-reward GRPO agent 3.82\,s (p95 4.68\,s), whose episodes include read-backs. Per-run values: \path {results/ad/conf_summaries/}, \path {docs/research/AD_C1_ANALYSIS.md}. Sources: \path {results/ad/track3_metrics.json}, \path {scripts/paper/v4_track3_table.py}}{table.caption.60}{}}
 \gdef \@abspage@last{11}

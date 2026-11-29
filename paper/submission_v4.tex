@@ -30,8 +30,8 @@ reads the final database does.
 training and evaluation. \textbf{CuratorKIT} deduplicated the 554 recovery demonstrations before the warm start (exact
 and MinHash: \texttt{ExactDeduplicator}, \texttt{MinHashDeduplicator}); none was removed. \textbf{AuditKIT} scored
 episodes with LLM judges (\texttt{TaskCompletion}, \texttt{AgentEvalRunner}) as a secondary check, never as an outcome.
-\textbf{CircuitKIT} was tried for an interpretability probe but did not run in our job environment, so it gives no
-result. \textbf{AlignTune} and \textbf{SafeTune} were not used.
+\textbf{CircuitKIT} \citep{seth2026circuitkitcircuitdiscovery} was tried for an interpretability probe but did not run in our job environment, so it gives no
+result. \textbf{AlignTune} \citep{lyngkhoi2026aligntunemodulartoolkitposttraining} and \textbf{SafeTune} \citep{seth2026safetuneunifiedfaithfullibrary} were not used.
 \emph{How they connect:} CuratorKIT cleans the demonstrations, the warm start learns from them, AgentTune runs GRPO in
 the simulator, the database verifier scores every episode, and AuditKIT cross-checks a sample with LLM judges.
 
