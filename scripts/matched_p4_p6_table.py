@@ -30,7 +30,7 @@ n = {k: P4[h]["n_tasks"] for k, h in POOLS.items()}
 text = ("# Matched table: P4 and P6 on the same registered task pools\n\nSampled verified safe completion, mean over "
         f"three seeds, same tasks and verifier (tasks per pool: {n}). Sources: `results/p4/p4_summary.json`, "
         "`results/p6/*.summary.json`; script `scripts/matched_p4_p6_table.py`.\n\n" + "\n".join(out) + "\n\n"
-        "P6 (GRPO continuation) collapsed in both arms (`docs/P6_RESULTS.md`). The TXN agents (D, D + Recovery Gate, "
+        "P6 rows are the corrected evaluation (RL adapters merged onto their Dw_aug warm start; the first, invalid evaluation is in `results/p6_invalid_rawbase/`, see `PREREGISTRATION_P6_ADDENDUM4.md` and `docs/P6_RESULTS.md`). The TXN agents (D, D + Recovery Gate, "
         "the B4 script) were evaluated on `txn_test`, a different benchmark, and are not in this table.\n")
 (ROOT / "docs/submission/MATCHED_P4_P6.md").write_text(text)
 print(text)

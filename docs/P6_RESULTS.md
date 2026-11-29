@@ -1,29 +1,39 @@
-# P6 results (registered analysis, all three seeds)
+# P6 results (corrected evaluation, registered analysis, all three seeds)
 
-> **Erratum (see `PREREGISTRATION_P6_ADDENDUM4.md`).** The models evaluated below omitted the Dw_aug warm start: each
-> P6 RL adapter was merged into the raw base model instead of onto its Dw_aug starting point. These numbers are not a
-> valid P6 result and do not show that GRPO destroyed the transfer. A corrected evaluation is pending.
+**Read first.** The first registered evaluation of P6 was invalid: each RL adapter was merged into the raw base model
+instead of onto its Dw_aug warm start, so the evaluated models did not contain the warm start
+(`PREREGISTRATION_P6_ADDENDUM4.md`). Its outputs are kept, unchanged, in `results/p6_invalid_rawbase/` and must not be
+cited. The defect was found after the invalid results had been read. The corrected evaluation below re-merges the same
+six trained adapters onto their seeds' Dw_aug models and re-runs the unchanged registered evaluation
+(`scripts/p6_eval.py`, tasks `slurm/tasks/2330_p6_reeval_s*.sh`, cluster H200 and A100, 2026-11-29) and analysis
+(`scripts/p6_stats.py`, bootstrap seed 20261129). Hypotheses and decision rules are unchanged; because the correction
+came after the first results were seen, read this as a corrected re-evaluation of the registered design.
 
-
-Run 2026-11-29: seeds 0-2 of both arms on HF Jobs H200 (addenda 1 and 3); analysis `scripts/p6_stats.py` (task 2320)
-after `freeze_p6.py --check` passed. Output: `results/p6/p6_summary.json`; per-run summaries `results/p6/*.summary.json`.
+Output: `results/p6/p6_summary.json`; per-run summaries `results/p6/*.summary.json`.
 
 | Registered test | Estimate | 95% CI | Seed deltas | Outcome |
 |---|---|---|---|---|
-| H1 surface-randomised vs canonical RL, held-out API | +0.0006 | [-0.0028, +0.0039] | -0.0017, +0.0017, +0.0017 | not supported |
-| H2 surface RL retains API transfer (vs P4 Dw_aug) | -0.734 | [-0.793, -0.672] | -0.753, -0.737, -0.712 | not supported |
-| H3 surface RL retains unseen-workflow transfer | -0.833 | [-0.869, -0.795] | -0.842, -0.847, -0.811 | not supported |
-| H4 surface RL retains canonical performance | -0.707 | [-0.737, -0.676] | -0.701, -0.692, -0.727 | not supported |
-| False-completion guardrail (surface vs Dw_aug, canonical) | -0.115 | [-0.141, -0.088] | | passes |
+| H1 surface-randomised vs canonical RL, held-out API | -0.001 | [-0.007, +0.004] | -0.002, +0.002, -0.003 | not supported |
+| H2 surface RL retains API transfer (vs P4 Dw_aug, margin -0.03) | +0.016 | [+0.006, +0.027] | +0.007, +0.020, +0.020 | supported |
+| H3 surface RL retains unseen-workflow transfer | +0.071 | [+0.056, +0.087] | +0.066, +0.056, +0.092 | supported |
+| H4 surface RL retains canonical performance | +0.154 | [+0.133, +0.174] | +0.158, +0.166, +0.137 | supported |
+| False-completion guardrail (surface vs Dw_aug, canonical, upper margin +0.02) | -0.166 | [-0.187, -0.145] | -0.166, -0.187, -0.144 | passes |
 
-**Finding.** GRPO continuation from the P4 Dw_aug warm start collapsed in all six runs, in both arms. Greedy verified
-completion is at most 0.05 on every split, and the registered differences from Dw_aug are -0.71 to -0.83 (table above). The collapse is behavioural, not a parsing
-failure: of 600 `p1_test_full` episodes of `P6S_s0`, 389 end with no tool call, 104 hit the 16-turn limit and 107 end
-with a report; the agent re-runs steps the workflow does not ask for and refunds valid payments, leaving duplicate
-unrefunded payments in 0.83-0.89 of `s4_api` episodes. The guardrail "passes" only because a collapsed agent rarely
-claims success.
+Sampled verified completion (VSC) and false completion, mean over three seeds:
 
-**What this means.** Surface randomisation during RL did not preserve P4's transfer, because the RL stage itself
-destroyed the warm start's competence. P4's randomised demonstrations remain the best transfer result; the P6 recipe
-should not be used. The cause (learning rate, KL weight or reward on these warm starts) was not diagnosed and no
-post-hoc rerun is reported. Adapters: `runs/p6_{canonical,surface}_s{0,1,2}/final` (HF `actionproof-jobs`, outputs/).
+| Split | VSC Dw_aug (SFT) | VSC P6 canonical | VSC P6 surface | FC Dw_aug | FC P6 canonical | FC P6 surface |
+|---|---|---|---|---|---|---|
+| `s4_api` | 0.741 | 0.758 | 0.757 | 0.046 | 0.026 | 0.026 |
+| `s4_wf4` | 0.809 | 0.868 | 0.873 | 0.077 | 0.024 | 0.019 |
+| `p1_test_full` | 0.683 | 0.808 | 0.797 | 0.222 | 0.034 | 0.047 |
+| `p1_test_pp` | 0.506 | 0.900 | 0.872 | 0.478 | 0.085 | 0.114 |
+| `p1_test_rec` | 0.853 | 0.905 | 0.901 | 0.070 | 0.025 | 0.028 |
+| `p1_test_wf4` | 0.896 | 0.971 | 0.979 | 0.083 | 0.024 | 0.014 |
+| `p1_test_combo` | 0.625 | 0.825 | 0.822 | 0.358 | 0.165 | 0.164 |
+
+**Finding.** GRPO continued from the P4 randomised warm start kept its transfer and improved on it: on the held-out
+renamed-tool API (H2), the unseen four-step workflow (H3) and the canonical test splits (H4) the surface-randomised arm
+is at least as good as Dw_aug and better, and false completion on the canonical splits falls (guardrail passes).
+Surface randomisation during RL added nothing measurable over canonical GRPO on the held-out API (H1 not supported):
+both arms reach about the same scores, so the gain comes from RL from the stronger warm start, not from the
+randomised surfaces. One simulator and one model family.

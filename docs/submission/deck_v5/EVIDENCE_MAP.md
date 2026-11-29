@@ -45,7 +45,7 @@ Checked on 2026-11-29 (12:30-12:45 IST) against: `paper/main_v4.tex`, `paper/EVI
 | 9 | 308 of 440 (read-free same-key double send) | `claims/claims.yaml` → `results/audit/txn_validity.json` (`policies["BD blind same-key double send"].txn_test.VTC.num`) | descriptive (post-hoc audit) |
 | 9 | P3 0.813 vs 0.819, −0.007 [−0.013, −0.001] | `results/p3/p3_summary.json` → `H1.Dn_mean` 0.8126, `H1.D_mean` 0.8193, `delta`, `ci95` | registered-not-supported |
 | 9 | P4 renamed tools 0.137 → 0.741; unseen workflow 0.268 → 0.842; 3 seeds | `claims/claims.yaml` P4 → `results/p4/p4_summary.json` (`H1.Dw`, `H1.Dwaug`, `H2.Dw`, `H2.Dwaug`) | registered-supported (SFT warm start only) |
-| 9 | P6 | `PREREGISTRATION_P6_ADDENDUM4.md`, `docs/P6_RESULTS.md`: first evaluation invalid; corrected result pending. Element `#p6-status` in `slides/s09-limits.html` is a placeholder for the integrator. No P6 number is shown. | pending |
+| 9 | P6 | `PREREGISTRATION_P6_ADDENDUM4.md`, `docs/P6_RESULTS.md`: first evaluation invalid; corrected result from `results/p6/p6_summary.json` (registered stats, 3 seeds). Element `#p6-status` in `slides/s09-limits.html` is a placeholder for the integrator. No P6 number is shown. | pending |
 | 10 | none | — | — |
 
 Not shown anywhere: TXN v2, ATK1, RG3 and the self-healing loop (no trained-model results; one "next" line on slide 9).

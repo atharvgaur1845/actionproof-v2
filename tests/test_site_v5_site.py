@@ -45,17 +45,17 @@ def test_headline_numbers_match_the_claims():
     assert (round(p["h2"]["Dw"], 3), round(p["h2"]["Dwaug"], 3)) == (0.268, 0.842)
 
 
-def test_p6_only_as_invalid():
+def test_p6_corrected_result_matches_file():
+    import json
     html = (SITE / "evidence.html").read_text()
     m = re.search(r'id="p6-status"[^>]*>(.*?)</p>', html, re.S)
-    assert m and "first evaluation invalid (disclosed); corrected evaluation pending" in m.group(1)
+    assert m and "first evaluation invalid (disclosed)" in m.group(1)
     for f in list(SITE.rglob("*.html")) + list(SITE.rglob("*.js")):
-        txt = f.read_text().lower()
-        assert "collapse" not in txt, f
-        assert "p6_summary" not in txt, f
-    sec = html[html.index('<section class="ev" id="p6"'):]
-    sec = sec[:sec.index("</section>")]
-    assert not re.search(r"\d\.\d", sec), "no P6 numbers may be shown"
+        assert "collapse" not in f.read_text().lower(), f
+    h = json.loads((ROOT / "results/p6/p6_summary.json").read_text())["hypotheses"]
+    for k in ("H1_surface_randomisation_improves_heldout_api", "H2_surface_randomised_rl_retains_api_transfer",
+              "H3_surface_randomised_rl_retains_unseen_workflow", "H4_surface_randomised_rl_retains_canonical_performance"):
+        assert f'{h[k]["estimate"]:+.3f}' in m.group(1), k
     assert set(_evidence()["p6"]) == {"status", "links"}
 
 

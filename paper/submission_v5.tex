@@ -75,7 +75,7 @@ workflows (\path{docs/upgrade/ROI.md}).
 \paragraph{With more credits.} \emph{Plan:} 2 estimators $\times$ 3 costs $\times$ 2 group laws (shared, independent)
 $\times$ 5 runs, then a second Cohere model and a second simulator. \emph{Expected:} under shared groups GRPO's read
 rate stays nearly flat as cost changes, under independent groups it responds, and std-free follows cost under both.
-These are predictions, not results. \emph{Next practical study (P6, registered; status: \PSixStatus).} GRPO was
+These are predictions, not results. \emph{P6 result (corrected evaluation, after an erratum: PREREGISTRATION\_P6\_ADDENDUM4.md).} Corrected evaluation (registered analysis, 3 seeds): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw\_aug: renamed-tool API +0.016 {[}+0.006, +0.027{]}, unseen workflow +0.071 {[}+0.056, +0.087{]}, canonical +0.154 {[}+0.133, +0.174{]} (H2-H4 supported); false completion -0.166 {[}-0.187, -0.145{]} (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 {[}-0.007, +0.004{]}, not supported). \emph{Next practical study (P6, registered; status: \PSixStatus).} GRPO was
 never run on top of the randomised-demonstration warm start of P4, a supervised (SFT) transfer result
 (Appendix~\ref{app4:practical}), and randomising tool surfaces during GRPO from the older warm start (SR1) did not help.
 P6 continues GRPO from each P4 warm-start seed in two matched arms (canonical API, or six randomised tool surfaces) with

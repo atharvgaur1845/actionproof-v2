@@ -278,7 +278,7 @@ also reports a two-level interval that resamples runs, then tasks.
   names during RL, to keep its transfer. Its first registered evaluation was invalid: the evaluated models were merged
   onto the raw base model instead of the warm start, so they did not contain the warm start at all (erratum:
   [`PREREGISTRATION_P6_ADDENDUM4.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/PREREGISTRATION_P6_ADDENDUM4.md)).
-  A corrected evaluation of the same six trained runs is reported in
+  Corrected evaluation (registered analysis, 3 seeds): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw_aug: renamed-tool API +0.016 [+0.006, +0.027], unseen workflow +0.071 [+0.056, +0.087], canonical +0.154 [+0.133, +0.174] (H2-H4 supported); false completion -0.166 [-0.187, -0.145] (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 [-0.007, +0.004], not supported). Details in
   [`docs/P6_RESULTS.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/P6_RESULTS.md).
 
 ### Sample input and output
