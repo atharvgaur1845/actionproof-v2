@@ -56,3 +56,84 @@ Only keys in `paper/refs_v4.bib` (metadata checked on arXiv/ACL Anthology on 202
 Newly cited in v5 from that bib (not cited in v4): yu2025dapo, feng2025gigpo, zhu2025stratified, liu2026gdpo,
 bereket2025uncalibrated, mroueh2025grpo, howard1966information, schulman2017ppo. Each is described only at the level
 of its title/abstract claim. No new bib entries.
+
+## Passes 2-6: what changed (by section / paragraph)
+
+Times from `date`: draft committed 12:41 IST (c0e45f2); page fit 12:42; Table 1, abstract scope 12:45; appendix
+numbering 12:46.
+
+- **Abstract.** Opens with the concrete problem (an "ok" is not proof; reading back costs), then the question (can GRPO
+  learn the value-of-information policy), the mechanism (shared hidden world, stakes cancel, vote), the scope of each
+  result (std-free result "given three stated assumptions"), and the three tests with their limits: 721/721 decided
+  cells, 5 of 7 hypotheses, one failed and one untestable; 0.687 -> 0.807 with the explicit statement that the GRPO
+  runs never moved; the cost test with "one run per arm". Ends with the two non-claims.
+- **Introduction (7 paragraphs, following the requested arc).** (1) a tool reply is not proof; read-back, idempotency and
+  runtime verification credited to prior work; value-of-information framing (Howard 1966). (2) GRPO and why tool
+  groups share a hidden world (simulators fix the fault plan; paired rollouts do so deliberately). (3) the gap,
+  positioned against Dr. GRPO, Bay & Yearick, Bereket & Leskovec; stated as one question. (4) the insight: vote over
+  signs vs value as a weighted sum; the x1000 worked example scoped as "in a worked example". (5) what is proved and
+  under which assumptions, including what the exact vote does not cover. (6) why each test is needed: TH1 (do noisy
+  learners follow the expected update), AD-C1 (does a language agent show it), AD-C2 (AD-C1's GRPO arm did not move,
+  so cost blindness vs inertia is unresolved). (7) modest contributions and explicit non-claims.
+- **Related work** moved before the setting and organised by question (group-relative optimisation; normalisation and
+  estimator bias; verification/exploration in tool agents; shared states and correlated rollouts; tool failures). Each
+  paragraph says what prior work established, what it did not study, and what we inherit.
+- **Setting.** Same definitions; Delta Q and the vote V now in one displayed equation.
+- **Theory.** Intuition paragraph first; then the four results with statements copied verbatim from v4 (no change to any
+  statement, assumption or scope); after each, its meaning; a new "What the theory does not establish" paragraph that
+  links to the experiments. One added explanatory sentence: the vote equals 2ps-1 for 0<c<V+L (from appendix "Scope of
+  ps>1/2", already in v4). One sentence states that Theorem 1 does not need deterministic rewards, so stochastic repair
+  and within-world noise leave it intact (consistent with v4's "the stakes-cancel theorem applies directly" to the
+  language agent).
+- **Experiments** as Question (subsection title) / Design / Observation / Interpretation. TH1 interpretation says what
+  each hypothesis constrains, including that H6's failure shows sign agreement is not outcome agreement (diagnosis
+  labelled post hoc) and that H7 being untestable leaves the correlation claim resting on exact computation only.
+  AD-C1: the degenerate arm is the first sentence of the interpretation; p = 0.016 described as the floor of the exact
+  5-vs-5 test after Holm; sampled-read analysis labelled as added after the registered analysis. AD-C2: motivated by
+  AD-C1's open question; ONE training run per arm stated in the design (italic), observation and interpretation.
+- **Discussion** (new structure): why group construction matters; where the mathematics applies (P3 free-read null with
+  post hoc label); why this is not a universal GRPO failure; what would test broader claims; the practical
+  recommendation folded into the first paragraph.
+- **Conclusion** reduced to the single insight: standardisation compares attempts within a world and discards how
+  much the world matters, so a costly check is learned by counting worlds rather than weighing them.
+- **Toolkits/models/data/metrics section** of v4 removed from the main text (all content already in Appendix A
+  "Submission details", which v5 keeps); AgentTune is cited in the AD-C1 design.
+- **Appendix.** submission_v5.tex = v4 + P6 paragraph rewritten (status macro `\PSixStatus`, defined once in the
+  preamble of main_v5.tex as "corrected evaluation pending"; first evaluation invalid per PREREGISTRATION_P6_ADDENDUM4.md;
+  no P6 numbers) + changelog line. appendix_v5.tex = v4 + P4/P5 labelled "supervised warm-start results, not RL" +
+  appendix-only results renamed Lemma A-E so that "Proposition 1" means the same result in main text and appendix.
+- **Layout.** Main text (through Conclusion) ends on page 6; Limitations starts at the foot of page 6; references
+  pages 7-8; appendix ~5.5 pages (12 pages total). Table 1 rebuilt as two columns; figures at 0.82 column width;
+  0 errors, 0 undefined references, 0 overfull boxes.
+
+## Claims retained or weakened
+
+- Weakened: abstract now states the AD-C1 comparison "is weaker than five varied runs would be"; the std-free result is
+  stated "given three stated assumptions"; the x1000 example is "a worked example", not a general statement.
+- Removed: v4's sentence that free reads leave "nothing for the vote to lose" is now "little for the vote to lose", and
+  the P3 explanation is labelled as formed after the result.
+- Added non-claim: "nothing here shows how often this regime arises in deployed systems"; single-turn verifiable-answer
+  tasks usually lack the shared hidden world.
+- Retained unchanged: every number, every theorem statement, H6 failure, H7 untestable, one-seed qualification,
+  degenerate-arm disclosure, AI-use statement, declaration of outside work.
+
+## Citation audit
+
+All keys resolve in refs_v4.bib (scripted check). New in v5: howard1966information, schulman2017ppo, mroueh2025grpo,
+yu2025dapo, bereket2025uncalibrated, liu2026gdpo, feng2025gigpo, zhu2025stratified. Descriptions checked against
+arXiv abstract pages on 2026-11-29 for Bereket & Leskovec (2508.11800: std normalisation causes overconfidence),
+Stratified GRPO (2510.06214: advantages normalised within structural strata), GiGPO (2505.10978, NeurIPS 2025: step
+groups from repeated anchor states) and Mroueh (2503.06639: effective loss, success amplification). No new bib entries.
+
+## Number check
+
+`claims/claims.yaml` lists paper/main_v5.tex, submission_v5.tex, appendix_v5.tex and tables_v4/track3.tex as documents;
+new claim blocks V5-C2, V5-C1-EXTRA, V5-SAMPLED-READS, V5-TH1-EST, V5-TH-IID, V5-T3TABLE resolve every v4/v5 number
+to its result file; "3.35" (model size) is allow-listed. Scan of the four v5 documents: 0 failures, except `0.121`
+(appendix, TXN false completion) which is registered but whose file is outside this sparse checkout; with that file
+materialised from HEAD the v5 documents have 0 failures. The remaining repository-wide failures pre-date v5 (older
+documents and files absent from the sparse checkout).
+
+## Substantive technical changes
+
+None. No statement, assumption, scope or number changed.
