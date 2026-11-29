@@ -18,7 +18,7 @@ workshop; borderline at a main venue).
 3. **Single decision.** The exact results cover one aliased decision; multi-step agents get only the invariance.
 4. **H6 diagnosis is post hoc**, as is the free-read (P3) explanation. Both are labelled, but they carry interpretive
    weight in the discussion.
-5. **Warm-start dependence.** A warm start that never reads may make GRPO's no-read corner easy to stay in; the c = 0
+5. **Warm-start dependence.** A warm start that rarely reads (0 greedy, 0.189 sampled) may make GRPO's no-read corner easy to stay in; the c = 0
    run argues against pure inertia, but only with one run.
 6. **External validity.** One model family, one synthetic simulator, no human-labelled evaluation, no real tool logs.
 
