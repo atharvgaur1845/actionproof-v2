@@ -34,7 +34,7 @@ Checked on 2026-11-29 (12:30-12:45 IST) against: `paper/main_v4.tex`, `paper/EVI
 | 6 | +0.120, CI [0.088, 0.153] runs fixed; [0.075, 0.167] two-level; 5/5 pairs | `results/ad/c1_summary.json` → `H_nostd.est`, `ci95_runs_fixed`, `ci95_two_level`, `n_positive_same_index` | registered-supported |
 | 6 | Holm p = 0.016 = floor (1/252 × 4) | same → `p_perm_one_sided` 0.00397, `p_holm` 0.01587 | registered-supported (degenerate arm) |
 | 6 | 300 tasks, 121 faulted; 3.35B; 5 runs | paper §5 | design |
-| 6 | sampled reads warm 0.189, GRPO 0.000–0.001, std-free 1.051 (seed 0) | `paper/EVIDENCE_LEDGER_V4.md` row "Sampled reads" → `results/ad/conf_summaries/*.t1_s*.summary.json` (not re-read for this deck) | descriptive (post hoc) |
+| 6 | sampled reads warm 0.189, GRPO 0.000–0.001, std-free 1.051 (seed 0) | cluster `results/ad/conf/{ad_base_warm,ad_grpo_s*,ad_nostd_s0}__cw_conf.t1_s{0..3}.summary.json` → mean of `reads` over 4 samples (0.1892; 0.0000–0.0008; 1.0508) | descriptive (post hoc) |
 | 7 | reads/ep, VSC, faulted VSC per arm (0.000/0.707/0.267; 0.000/0.707/0.267; 2.723/0.883/0.708; 1.810/0.803/0.508; 2.630/0.883/0.708) | `results/ad/c2/c2_summary.json` → `arms.{grpo_c005,grpo_c001,grpo_c000,nostd_c005,nostd_c001}.greedy_{reads,vsc,faulted_vsc}` | registered-supported (one run per arm) |
 | 7 | D1 +0.113 [0.077, 0.152] | same → `differences.D1_vsc_nostd_minus_grpo_c001` | registered-supported (one run per arm) |
 | 7 | 3/3 primary, 2/2 secondary predictions held | same → `predictions.P1..P5` all true | registered-supported (one run per arm) |
@@ -43,7 +43,7 @@ Checked on 2026-11-29 (12:30-12:45 IST) against: `paper/main_v4.tex`, `paper/EVI
 | 8 | 800/800 logged groups share a fault plan | `docs/research/MECHANISM_DIAGNOSTICS.md` (ledger row) | descriptive |
 | 9 | B4 0.864 vs D 0.724 (seed 0), 440 tasks | `claims/claims.yaml` TXN-DESC → `results/txn/stats__txn_test.json` (`models.B4.all.VTC.rate`, `models.D_s0.all.VTC.rate`) | descriptive |
 | 9 | 308 of 440 (read-free same-key double send) | `claims/claims.yaml` → `results/audit/txn_validity.json` (`policies["BD blind same-key double send"].txn_test.VTC.num`) | descriptive (post-hoc audit) |
-| 9 | P3 0.813 vs 0.819, −0.007 [−0.013, −0.001] | `paper/EVIDENCE_LEDGER_V4.md` → `results/p3/p3_summary.json` | registered-not-supported |
+| 9 | P3 0.813 vs 0.819, −0.007 [−0.013, −0.001] | `results/p3/p3_summary.json` → `H1.Dn_mean` 0.8126, `H1.D_mean` 0.8193, `delta`, `ci95` | registered-not-supported |
 | 9 | P4 renamed tools 0.137 → 0.741; unseen workflow 0.268 → 0.842; 3 seeds | `claims/claims.yaml` P4 → `results/p4/p4_summary.json` (`H1.Dw`, `H1.Dwaug`, `H2.Dw`, `H2.Dwaug`) | registered-supported (SFT warm start only) |
 | 9 | P6 | `PREREGISTRATION_P6_ADDENDUM4.md`, `docs/P6_RESULTS.md`: first evaluation invalid; corrected result pending. Element `#p6-status` in `slides/s09-limits.html` is a placeholder for the integrator. No P6 number is shown. | pending |
 | 10 | none | — | — |
