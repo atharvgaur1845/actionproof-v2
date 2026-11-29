@@ -185,7 +185,9 @@ trained agent 0.121; a hand-written reconciliation script beats every learned ag
 A post-hoc review found construct limits: a read-free same-key double send reaches 308 of 440, and the duplicate
 metric counts injected duplicates.
 \item \textbf{P4 and P5}, the transfer studies (supervised warm-start results, not RL): randomised demonstrations improve the SFT warm start on renamed tools (+0.604) and an unseen
-workflow (+0.574), not shown after GRPO; the recipe lifts four more Cohere bases (one SFT seed each).
+workflow (+0.574); P6 then shows GRPO from this warm start keeps and improves the transfer (\path{docs/P6_RESULTS.md}, corrected evaluation); the recipe lifts four more Cohere bases (one SFT seed each).
+\item \textbf{R1}, external benchmarks after training (registered): on IFEval (541 prompts, prompt-level strict) and BFCL v4 (non-live and live AST, irrelevance), every GRPO arm stays within $-0.012$ to $+0.011$ of its own warm start (\path{results/r1/r1_summary.json}). Training on the simulator costs no outside ability, and adds none.
+\item \textbf{A15/A16}, inside the model (registered): a linear probe at layer 18 separates partial from complete payment states with accuracy 1.0 in all 25 checkpoints; activation patching met its registered rule in 0 of 5 R\textsubscript{V} seeds, while the ablation rule was met in 5 of 5, so under the registered claim rules causal use is not established (\path{results/a16/a16_summary.json}). CircuitKIT was attempted and gave no result.
 \item \textbf{SEL1}, the selective hand-off study: supervised hand-off after repeated outage errors (0.972 against 0.002); where hand-off is the only
 safe action it helps in 164 of 432 episodes.
 \item \textbf{RG1 and RG2}, the Recovery Gate studies: a rules-based runtime gate takes false completion from 0.112 to 0.000 on a sealed split, by

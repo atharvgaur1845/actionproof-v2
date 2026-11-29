@@ -1969,6 +1969,27 @@ claims:
       lat_ra_s0_turn_mean: {value: 0.60, file: results/t3_metrics/t3_metrics.json, key: ["batch1_latency", "ra_s0", "per_turn", "mean"], shown: ["0.60"]}
   # <<< T3M
 
+  - id: P6-CORR
+    statement: "P6 corrected evaluation (PREREGISTRATION_P6.md, addenda 1-4; RL adapters merged onto their Dw_aug warm start): H2-H4 supported, H1 not supported, false-completion guardrail passes; 3 seeds, registered bootstrap."
+    status: supported (H2-H4); not supported (H1)
+    prereg: PREREGISTRATION_P6.md
+    eval: [results/p6/p6_summary.json]
+    numbers:
+      h1: {value: -0.001, file: results/p6/p6_summary.json, key: ["hypotheses", "H1_surface_randomisation_improves_heldout_api", "estimate"], shown: ["-0.001"]}
+      h1_lo: {value: -0.007, file: results/p6/p6_summary.json, key: ["hypotheses", "H1_surface_randomisation_improves_heldout_api", "ci95", 0], shown: ["-0.007"]}
+      h1_hi: {value: 0.004, file: results/p6/p6_summary.json, key: ["hypotheses", "H1_surface_randomisation_improves_heldout_api", "ci95", 1], shown: ["+0.004"]}
+      h2: {value: 0.016, file: results/p6/p6_summary.json, key: ["hypotheses", "H2_surface_randomised_rl_retains_api_transfer", "estimate"], shown: ["+0.016"]}
+      h2_lo: {value: 0.006, file: results/p6/p6_summary.json, key: ["hypotheses", "H2_surface_randomised_rl_retains_api_transfer", "ci95", 0], shown: ["+0.006"]}
+      h2_hi: {value: 0.027, file: results/p6/p6_summary.json, key: ["hypotheses", "H2_surface_randomised_rl_retains_api_transfer", "ci95", 1], shown: ["+0.027"]}
+      h3: {value: 0.071, file: results/p6/p6_summary.json, key: ["hypotheses", "H3_surface_randomised_rl_retains_unseen_workflow", "estimate"], shown: ["+0.071"]}
+      h3_lo: {value: 0.056, file: results/p6/p6_summary.json, key: ["hypotheses", "H3_surface_randomised_rl_retains_unseen_workflow", "ci95", 0], shown: ["+0.056"]}
+      h3_hi: {value: 0.087, file: results/p6/p6_summary.json, key: ["hypotheses", "H3_surface_randomised_rl_retains_unseen_workflow", "ci95", 1], shown: ["+0.087"]}
+      h4: {value: 0.154, file: results/p6/p6_summary.json, key: ["hypotheses", "H4_surface_randomised_rl_retains_canonical_performance", "estimate"], shown: ["+0.154"]}
+      h4_lo: {value: 0.133, file: results/p6/p6_summary.json, key: ["hypotheses", "H4_surface_randomised_rl_retains_canonical_performance", "ci95", 0], shown: ["+0.133"]}
+      h4_hi: {value: 0.174, file: results/p6/p6_summary.json, key: ["hypotheses", "H4_surface_randomised_rl_retains_canonical_performance", "ci95", 1], shown: ["+0.174"]}
+      fc: {value: -0.166, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "estimate"], shown: ["-0.166"]}
+      fc_lo: {value: -0.187, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 0], shown: ["-0.187"]}
+      fc_hi: {value: -0.145, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 1], shown: ["-0.145"]}
 allow: ["0.95", "1.0", "1e-9", "2.0", "+0.05",  # paper v3: a stated pi threshold, cost and table parameters, Apache 2.0, a registered prediction bound
        "1,000", "10,000", "95%", "1e-4", "2e-5", "8,192", "2503.20783", "2508.11800", "62,892", "251,570", "87,180", "116,240", "2.0%", "0.90",  # write-up constants: sample sizes, hyperparameters, arXiv ids, task amounts, a cited survey range, a registered threshold
        "3.12", "2.11", "5.22", "1.7", "0.23", "0.8", "0.80", "0.30", "0.02", "0.5", "0.3",

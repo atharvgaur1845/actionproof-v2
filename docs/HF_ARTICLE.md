@@ -133,6 +133,9 @@ deterministic verifier, which reads the final database, decides whether the task
 - **AuditKIT.** LLM-judge scoring (`TaskCompletion`, `AgentEvalRunner`) as a secondary check of episodes. It is never
   an outcome; the database verifier is.
 - **CircuitKIT.** Tried for an interpretability probe; it did not run in our job environment, so it gives no result.
+- **Inside the model (A15/A16, registered, own probes).** A linear probe at layer 18 separates partial from complete payment
+  states with accuracy 1.0 in all 25 checkpoints; activation patching met its registered rule in 0 of 5 R_V seeds (ablation
+  rule 5 of 5), so causal use is not established ([`results/a16/a16_summary.json`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/results/a16/a16_summary.json)).
 - **AlignTune, SafeTune.** Not used.
 
 ### How the repos connect

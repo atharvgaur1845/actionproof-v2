@@ -15,6 +15,8 @@
 
 > **Interactive demo (no GPU, opens instantly):** [the hidden-world explainer and evidence explorer](https://huggingface.co/spaces/atharvgaur18/actionproof-hidden-world): the paper's worked example computed live in your browser, a parameter lab, and every headline result with its evidence status (source `site_v5/`).
 >
+> **Also registered:** after training, IFEval and BFCL v4 scores stay within −0.012 to +0.011 of each arm's warm start ([`results/r1/r1_summary.json`](results/r1/r1_summary.json)); a layer-18 probe decodes partial vs complete payment states (accuracy 1.0), but patching does not establish causal use ([`results/a16/a16_summary.json`](results/a16/a16_summary.json)). P6 (corrected): GRPO from the randomised warm start keeps and improves its transfer ([`docs/P6_RESULTS.md`](docs/P6_RESULTS.md)).
+>
 > **Slides:** [theory-first deck (PDF)](docs/submission/ActionProof_deck_v5.pdf) · [speaker notes](docs/submission/deck_v5/SPEAKER_NOTES.md) · [3-minute script](docs/submission/deck_v5/SCRIPT_3MIN.md) · [evidence map for every slide number](docs/submission/deck_v5/EVIDENCE_MAP.md)
 
 **The instrument: training small agents to reconcile transactions when “ok” does not mean it happened.** A payment tool can answer
