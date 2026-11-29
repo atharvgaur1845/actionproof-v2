@@ -42,9 +42,10 @@ attempts that GRPO compares usually share one hidden world: the same database an
 that GRPO's expected update is then unchanged when the rewards inside any one hidden world are rescaled, so the
 stakes of each world cancel. With deterministic per-world rewards the update reduces to a frequency-weighted vote over
 the sign of the benefit of verifying in each world, while removing the group standard deviation (``std-free'', the
-Dr.~GRPO estimator) recovers the expected value under every group law we consider. We test registered predictions in three steps. On 731 held-out exact problems, the theory predicts GRPO's learned decision in all 721 decided cases;
+Dr.~GRPO estimator) follows the value of verifying under every group law, given three stated assumptions. We test registered predictions in three steps. On 731 held-out exact problems, the theory predicts GRPO's learned decision in all 721 decided cases;
 five of seven hypotheses hold, one fails and one is untestable. On a 3.35B Cohere tool agent trained five times per
-arm, GRPO ends exactly at its warm start (0.687 verified completion, no reads) while std-free reaches 0.807. A cost
+arm, GRPO ends exactly at its warm start (0.687 verified completion, no reads) while std-free reaches 0.807; because the
+GRPO runs never moved, this comparison is weaker than five varied runs would be. A cost
 intervention with one run per arm finds GRPO switching from no reads to many only when reads become free, and
 std-free reading more as cost falls. We propose no new optimiser and do not claim that GRPO always fails.
 \end{abstract}
@@ -93,7 +94,7 @@ world's own, so standardising removes the world's scale. What survives from each
 verifying moves its reward. GRPO's update therefore follows a \emph{vote}: the frequency-weighted count of worlds in
 which verifying helps, minus those in which it hurts. The value of verifying is a frequency-weighted \emph{sum} of how
 much it helps. The vote and the value disagree in exactly the regime where verification matters, when a rare world
-carries large stakes. Multiplying the cost of a rare fault by 1000 leaves GRPO's update unchanged.
+carries large stakes. In a worked example, making a rare fault 1000 times more costly leaves GRPO's update unchanged.
 
 \S\ref{sec:theory} makes this precise. Under the shared group law, GRPO's expected update is invariant to separate
 affine rescalings of each world's rewards, for any policy and episode structure (Theorem~\ref{thm:inv}); with
@@ -231,20 +232,19 @@ derivation (plain stochastic gradient steps, 10 seeds). This is an exact simulat
 training; it asks whether finite, noisy learners realise the expected-update analysis, including where the vote is
 not exact.
 
-\begin{table}[t]\centering\small
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcl@{}}\toprule
-Registered prediction & Result & Held\\\midrule
-H1 final policy of each estimator & median error 0.0003 & yes\\
-H2 GRPO's learned decision & 721 of 721 & yes\\
-H3 shared: GRPO follows the vote & 152 of 152 (77 of 77 disagree) & yes\\
-H4 independent: always-verify unstable & 67 of 69 & yes\\
-H5 std-free follows the value & 661 of 661 & yes\\
-H6 GRPO loss within 0.01 of std-free & 53 of 75 (needed 90\%) & \textbf{no}\\
-H7 mix vs Dirichlet twins differ & 3 pairs (needed 10) & \textbf{untestable}\\\bottomrule
+\begin{tabular}{@{}ll@{}}\toprule
+Registered prediction & Result\\\midrule
+H1 each estimator's final policy & median error 0.0003\\
+H2 GRPO's learned decision & 721 of 721\\
+H3 shared law: GRPO follows the vote & 152 of 152\\
+H4 independent law: verify-all unstable & 67 of 69\\
+H5 std-free follows the value & 661 of 661\\
+H6 GRPO's loss close to std-free's & \textbf{failed}: 53 of 75 (need 90\%)\\
+H7 mix/Dirichlet twins differ & \textbf{untestable}: 3 pairs (need 10)\\\bottomrule
 \end{tabular}}
-\caption{The seven registered hypotheses of the analytical test; disagree'' marks cells where vote and value
-differ. Source:
+\caption{The seven registered hypotheses of the analytical test. H3's 152 cells include all 77 shared-law cells in which vote and value disagree; H6 asks for GRPO's loss to be within 0.01 of std-free's. Source:
 \path{results/theory/th1_heldout_summary.json}.}\label{tab:th1h}
 \end{table}
 
@@ -360,7 +360,7 @@ study with free reads, removing the standard deviation did not help (0.813 again
 this, although that explanation was formed after the result.
 
 \paragraph{Why this is not a universal GRPO failure.} The mechanism needs three ingredients together: a hidden world
-shared within a group, an action whose value depends on that world, and worlds with unequal stakes. Without the first, Theorem~\ref{thm:inv} does not apply (although Corollary~\ref{cor:homog} still limits GRPO); without the third, vote and value agree. Many verifiable-reward tasks have none of these ingredients.
+shared within a group, an action whose value depends on that world, and worlds with unequal stakes. Without the first, Theorem~\ref{thm:inv} does not apply (although Corollary~\ref{cor:homog} still limits GRPO); without the third, vote and value agree. Single-turn tasks with verifiable answers usually lack the first.
 
 \paragraph{What would test broader claims.} The planned next step crosses two estimators, three costs and two group
 laws with five runs each, then adds a second model and simulator (Appendix~\ref{app4:submission}). The theory predicts
