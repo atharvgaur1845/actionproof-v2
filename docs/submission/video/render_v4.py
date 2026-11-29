@@ -1,7 +1,7 @@
 """Render the v4 video cards (with inlined figures) and the theory slide; merge their boxes into card_boxes.json."""
 import asyncio, base64, json, pathlib
 from playwright.async_api import async_playwright
-D = pathlib.Path("/home/atharv/Desktop/projects/Lexsi_Hackathon/actionproof/docs/submission/deck/project")
+D = pathlib.Path(__file__).resolve().parents[1] / "deck" / "project"
 H = pathlib.Path(__file__).parent
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
 FIG = {k: "data:image/png;base64," + base64.b64encode((H / "figs" / f"{k}.png").read_bytes()).decode() for k in ("fig_c1_seeds", "fig_th1_laws")}

@@ -69,7 +69,7 @@ def spent() -> float:
 
 def run(workers: int = 8) -> None:
     token = os.environ.get("HF_TOKEN") or Path(os.path.expanduser(os.environ.get(
-        "HF_TOKEN_PATH", "/scratch/pabitra/.cache/huggingface/token"))).read_text().strip()
+        "HF_TOKEN_PATH", os.path.expanduser("~/.cache/huggingface/token")))).read_text().strip()
     cases = [json.loads(l) for l in (DATA / "cases.jsonl").read_text().splitlines()]
     OUT.mkdir(exist_ok=True)
     lock, budget = threading.Lock(), {"spent": spent()}

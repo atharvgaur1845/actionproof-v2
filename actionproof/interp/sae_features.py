@@ -15,8 +15,9 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import os
 
-SAE_GLOB = ("/scratch/pabitra/.cache/huggingface/hub/models--Farseen0--tiny-aya-saes/snapshots/*/"
+SAE_GLOB = (os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")), "hub") + "/models--Farseen0--tiny-aya-saes/snapshots/*/"
             "tiny-aya-{variant}/layer_28/sae_weights.safetensors")
 HS_INDEX = 29  # hidden_states[0] is the embedding output; layers.28 output is index 29
 

@@ -221,7 +221,7 @@ def analyse(rows: list[dict], info: dict, rng: np.random.Generator) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rollouts", default="/scratch/pabitra/actionproof/results/ad/rollouts")
+    ap.add_argument("--rollouts", default="results/ad/rollouts")
     ap.add_argument("--out", default="results/research/llm_mechanism.json")
     a = ap.parse_args()
     rng = np.random.default_rng(20261124)

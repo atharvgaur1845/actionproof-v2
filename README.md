@@ -17,6 +17,8 @@
 >
 > **Also registered:** after training, IFEval and BFCL v4 scores stay within −0.012 to +0.011 of each arm's warm start ([`results/r1/r1_summary.json`](results/r1/r1_summary.json)); a layer-18 probe decodes partial vs complete payment states (accuracy 1.0), but patching does not establish causal use ([`results/a16/a16_summary.json`](results/a16/a16_summary.json)). P6 (corrected): GRPO from the randomised warm start keeps and improves its transfer ([`docs/P6_RESULTS.md`](docs/P6_RESULTS.md)).
 >
+> **Collections (submission links):** [datasets](https://huggingface.co/collections/atharvgaur18/actionproof-datasets-lexsi-2026-track-3-6b0beb55998a4fa2dd141511) · [models](https://huggingface.co/collections/atharvgaur18/actionproof-models-lexsi-2026-track-3-6b0beb5afd628d08dc161816). Reproduction uses repo-relative paths and the Hub (`scripts/smoke_check.py`, `scripts/verify_numbers.sh`); `slurm/` and the `*_launch.sh`, `sync.sh`, `pull.sh` scripts are our cluster and HF-Jobs operator wrappers and name our machines.
+>
 > **Slides:** [theory-first deck (PDF)](docs/submission/ActionProof_deck_v5.pdf) · [speaker notes](docs/submission/deck_v5/SPEAKER_NOTES.md) · [3-minute script](docs/submission/deck_v5/SCRIPT_3MIN.md) · [evidence map for every slide number](docs/submission/deck_v5/EVIDENCE_MAP.md)
 
 **The instrument: training small agents to reconcile transactions when “ok” does not mean it happened.** A payment tool can answer

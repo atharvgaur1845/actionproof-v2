@@ -145,7 +145,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     token = os.environ.get("HF_TOKEN") or Path(os.path.expanduser(os.environ.get(
-        "HF_TOKEN_PATH", "/scratch/pabitra/.cache/huggingface/token"))).read_text().strip()
+        "HF_TOKEN_PATH", os.path.expanduser("~/.cache/huggingface/token")))).read_text().strip()
     cases = [json.loads(line) for line in (HERE / "data/cases.jsonl").read_text().splitlines()]
     split = "calibration" if a.split == "pilot" else a.split
     cases = [c for c in cases if c["split"] == split]

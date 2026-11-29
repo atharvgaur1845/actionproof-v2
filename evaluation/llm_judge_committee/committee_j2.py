@@ -131,7 +131,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     token = os.environ.get("HF_TOKEN") or Path(os.path.expanduser(os.environ.get(
-        "HF_TOKEN_PATH", "/scratch/pabitra/.cache/huggingface/token"))).read_text().strip()
+        "HF_TOKEN_PATH", os.path.expanduser("~/.cache/huggingface/token")))).read_text().strip()
     cases = {c["case_id"]: c for c in map(json.loads, (HERE / "data/cases.jsonl").read_text().splitlines())}
     cal = [c for c in cases.values() if c["split"] == "calibration"]
     main_ = [c for c in cases.values() if c["split"] == "main"]

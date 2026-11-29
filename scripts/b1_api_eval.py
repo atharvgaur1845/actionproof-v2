@@ -117,7 +117,7 @@ def main() -> None:
         raise SystemExit(f"{out} exists; each model and split runs once")
     from actionproof.bench.generator_proc import DATA, load_tasks
     token = os.environ.get("HF_TOKEN") or Path(os.path.expanduser(os.environ.get(
-        "HF_TOKEN_PATH", "/scratch/pabitra/.cache/huggingface/token"))).read_text().strip()
+        "HF_TOKEN_PATH", os.path.expanduser("~/.cache/huggingface/token")))).read_text().strip()
     COST.parent.mkdir(parents=True, exist_ok=True)
     tasks = load_tasks(DATA / f"{a.split}.jsonl")
     t0 = time.time()

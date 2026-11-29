@@ -1,6 +1,6 @@
 import asyncio, pathlib, json
 from playwright.async_api import async_playwright
-D=pathlib.Path("/home/atharv/Desktop/projects/Lexsi_Hackathon/actionproof/docs/submission/deck/project")
+D = pathlib.Path(__file__).resolve().parents[1] / "deck" / "project"
 H=pathlib.Path(__file__).parent
 FONT='<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
 async def main():
