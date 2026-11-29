@@ -13,6 +13,8 @@
 > while the std-free agent reads more as reads get cheaper. No new optimiser is claimed. The rest of this README describes the **instrument** that paper uses: the ActionProof benchmark, the
 > trained recovery agent and the live demo ([practical paper](paper/actionproof_main.pdf)).
 
+> **Interactive demo (no GPU, opens instantly):** [the hidden-world explainer and evidence explorer](https://huggingface.co/spaces/atharvgaur18/actionproof-hidden-world): the paper's worked example computed live in your browser, a parameter lab, and every headline result with its evidence status (source `site_v5/`).
+>
 > **Slides:** [theory-first deck (PDF)](docs/submission/ActionProof_deck_v5.pdf) · [speaker notes](docs/submission/deck_v5/SPEAKER_NOTES.md) · [3-minute script](docs/submission/deck_v5/SCRIPT_3MIN.md) · [evidence map for every slide number](docs/submission/deck_v5/EVIDENCE_MAP.md)
 
 **The instrument: training small agents to reconcile transactions when “ok” does not mean it happened.** A payment tool can answer
@@ -25,7 +27,7 @@ procurement simulator (ProcureSim); nothing touches a real payment system.
 > **Judge’s 60-second path**
 > 1. **See the failure and the trained agent, live.** (If the live Space shows as paused, its GPU hosting is not
 >    currently funded: use the [replay Space](https://huggingface.co/spaces/atharvgaur18/actionproof), which holds the
->    recorded runs.) Open the
+>    recorded runs, and the [interactive demo](https://huggingface.co/spaces/atharvgaur18/actionproof-hidden-world).) Open the
 >    [live Space](https://huggingface.co/spaces/atharvgaur18/actionproof-live) and press Run: judge mode is
 >    preselected (Task 0004, Reality C, a phantom payment). The left column is a script that trusts the reply: it sees
 >    ok and reports done. The right column is a live call to the trained agent: it reads the payment back, finds none,
