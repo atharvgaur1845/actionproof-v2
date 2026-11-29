@@ -34,7 +34,7 @@ def link(path: str, label: str | None = None) -> dict:
     return {"label": label or path, "href": GH + path}
 
 
-PAPER = "paper/main_v4.pdf"
+PAPER = "paper/main_v5.pdf"
 
 
 def recorded() -> dict:
@@ -160,7 +160,7 @@ def build() -> dict:
             "status": "Registered, supported, 3 seeds per arm. SFT warm-start result, not RL.",
             "links": [link("PREREGISTRATION_P4.md", "Registration: PREREGISTRATION_P4.md"),
                       link("results/p4/p4_summary.json", "Result: results/p4/p4_summary.json"),
-                      link("paper/main_v4.pdf", "Paper, Appendix L (practical study)")],
+                      link("paper/main_v5.pdf", "Paper, Appendix L (practical study)")],
         },
         "recorded": recorded(),
         "p6": {
