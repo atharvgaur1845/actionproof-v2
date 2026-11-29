@@ -273,9 +273,11 @@ also reports a two-level interval that resamples runs, then tasks.
 - AWRB's mean-only version did not beat std-free (−0.088).
 - Where reads are free, removing the standard deviation did not help (0.813 against 0.819).
 - A separate registered study (P6) continued GRPO from the randomised warm start, with and without randomised tool
-  names during RL, to keep its transfer. It collapsed in all six runs: success fell from 0.741 to 0.007 on renamed
-  tools, and all four hypotheses failed ([`docs/P6_RESULTS.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/P6_RESULTS.md),
-  [matched table](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/submission/MATCHED_P4_P6.md)).
+  names during RL, to keep its transfer. Its first registered evaluation was invalid: the evaluated models were merged
+  onto the raw base model instead of the warm start, so they did not contain the warm start at all (erratum:
+  [`PREREGISTRATION_P6_ADDENDUM4.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/PREREGISTRATION_P6_ADDENDUM4.md)).
+  A corrected evaluation of the same six trained runs is reported in
+  [`docs/P6_RESULTS.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/P6_RESULTS.md).
 
 ### Sample input and output
 
