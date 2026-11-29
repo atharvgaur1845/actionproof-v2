@@ -133,11 +133,12 @@ makes training insensitive to a global rescaling of rewards; GDPO normalises eac
 optimiser. Scale invariance of z-scored rewards is itself known \citep{wang2026darkroom}; what is new is treating the
 hidden world as part of the group and working out the exact consequence for a costly decision. RLOO
 \citep{ahmadian2024back} and Dr.~GRPO's estimator serve as our averaging-only references; we propose neither
-(Table~\ref{tab:relwork}, Appendix~\ref{app4:relwork}, compares prior work with ours).
+(Table~\ref{tab:relwork}, Appendix~\ref{app4:relwork}).
 
-\paragraph{Verification and exploration in tool agents.} Calibrate-Then-Act prices exploration actions and reports
-GRPO collapsing to one policy across costs \citep{ding2026calibratethenactcostawareexplorationllm}; its group
-construction is not stated in the main text, so we do not count it as an instance of our mechanism.
+\paragraph{Verification and exploration in tool agents.} Calibrate-Then-Act gives agents priors about latent state for
+cost-aware exploration \citep{ding2026calibratethenactcostawareexplorationllm}; in its Sec.~6.2, prompted and
+GRPO-trained baselines keep one test-first policy across costs. Its main text does not state the group construction,
+so we do not count it as our mechanism.
 
 \paragraph{Shared states and correlated rollouts.} GiGPO forms step-level groups from environment states that recur
 across trajectories \citep{feng2025gigpo}, and Stratified GRPO normalises within strata of structurally similar
