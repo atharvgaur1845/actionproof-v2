@@ -43,3 +43,6 @@
   function pct(x) { return (100 * x).toFixed(1) + "%"; }
   window.UI = { svg: svg, text: text, h: h, fx: fx, f: f, pct: pct };
 })();
+
+// Hugging Face shows Spaces inside an iframe; GitHub and HF pages refuse to load in a frame, so external links open in a new tab.
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:/i.test(a.href)&&a.host!==location.host){a.target='_blank';a.rel='noopener';}},true);

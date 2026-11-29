@@ -1342,5 +1342,6 @@ const links=[...$$("#railnav a"),...$$(".mnav a")],secs=$$("main>section");
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const id="#"+x.target.id;links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id))}}),{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(s=>so.observe(s));
 </script>
+<script>/* external links open in a new tab: Spaces are shown in an iframe that GitHub/HF refuse to load in */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:/i.test(a.href)&&a.host!==location.host){a.target='_blank';a.rel='noopener';}},true);</script>
 </body>
 </html>
