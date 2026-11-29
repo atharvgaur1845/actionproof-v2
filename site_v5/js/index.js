@@ -50,7 +50,8 @@
   });
   prev.addEventListener("click", function () { stop(); show(cur - 1); });
   next.addEventListener("click", function () { stop(); show(cur + 1); });
-  show(0);
+  var m = /^#step-([1-5])$/.exec(location.hash);
+  show(m ? Number(m[1]) - 1 : 0);
 
   // ------------------------------------------------------------ step 1: recorded pair
   (function () {
@@ -145,34 +146,33 @@
       "Tiny Aya Global with LoRA, trained with GRPO or with the std-free estimator from the same warm start (5 seeds each), " +
       "scored on " + c.n_tasks + " sealed tasks by verified safe completion (VSC: the work really happened and the report is true). " +
       "Std-free minus GRPO: <strong class='num'>" + U.fx(c.diff, 3) + "</strong> [" + U.f(c.ci95[0], 3) + ", " + U.f(c.ci95[1], 3) + "], 95% CI.";
-    var W = 640, H = 190, L = 120, R = 24, x0 = 0.6, x1 = 0.9;
+    var W = 640, H = 214, L = 120, R = 24, x0 = 0.6, x1 = 0.9;
     var X = function (v) { return L + (v - x0) / (x1 - x0) * (W - L - R); };
     var s = U.svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
       "aria-label": "Dot plot of VSC: warm start " + U.f(c.warm, 3) + "; GRPO five seeds all " + U.f(c.grpo[0], 3) +
         "; std-free five seeds mean " + U.f(c.nostd.reduce(function (a, b) { return a + b; }, 0) / 5, 3) });
     var g = U.svg("g", { class: "grid" }, s);
     for (var v = 0.6; v <= 0.9001; v += 0.05) {
-      U.svg("line", { x1: X(v), x2: X(v), y1: 10, y2: H - 30 }, g);
-      U.text(s, X(v), H - 12, v.toFixed(2), { "text-anchor": "middle" });
+      U.svg("line", { x1: X(v), x2: X(v), y1: 10, y2: H - 36 }, g);
+      U.text(s, X(v), H - 20, v.toFixed(2), { "text-anchor": "middle" });
     }
-    U.text(s, W - R, H - 12 + 0, "", {});
     var rows = [["Warm start", [c.warm], "var(--observed)", "1 model"],
                 ["GRPO", c.grpo, "var(--grpo)", "5 seeds"],
                 ["Std-free", c.nostd, "var(--stdfree)", "5 seeds"]];
     rows.forEach(function (r, i) {
-      var y = 30 + i * 48;
+      var y = 34 + i * 54;
       U.text(s, 0, y + 4, r[0], { "font-weight": "600" });
       U.text(s, 0, y + 19, r[3], {});
       r[1].forEach(function (val, j) {
         // identical values are stacked vertically so every seed stays visible (deterministic offsets)
         var same = r[1].slice(0, j).filter(function (u) { return Math.abs(u - val) < 1e-9; }).length;
-        U.svg("circle", { cx: X(val), cy: y - 8 + same * 5, r: 4.5, fill: r[2], "fill-opacity": 0.85, stroke: "#fff", "stroke-width": 1 }, s);
+        U.svg("circle", { cx: X(val), cy: y - 12 + same * 6.5, r: 3.5, fill: r[2], "fill-opacity": 0.85, stroke: "#fff", "stroke-width": 1 }, s);
       });
       var m = r[1].reduce(function (a, b) { return a + b; }, 0) / r[1].length;
-      U.svg("line", { x1: X(m), x2: X(m), y1: y - 18, y2: y + 18, stroke: r[2], "stroke-width": 2 }, s);
+      U.svg("line", { x1: X(m), x2: X(m), y1: y - 16, y2: y + 20, stroke: r[2], "stroke-width": 2 }, s);
       U.text(s, X(m) + 8, y + 18, U.f(m, 3), { fill: r[2] });
     });
-    U.text(s, (L + W - R) / 2, H, "VSC on " + c.n_tasks + " sealed tasks (greedy decoding); tick = arm mean", { "text-anchor": "middle" });
+    U.text(s, (L + W - R) / 2, H - 2, "VSC on " + c.n_tasks + " sealed tasks (greedy decoding); tick = arm mean", { "text-anchor": "middle" });
     document.getElementById("c1-chart").appendChild(s);
     document.getElementById("c1-cap").textContent = "Source: " + c.links[1].label.replace("Result: ", "") +
       " and per-arm summaries. Each dot is one trained model.";
