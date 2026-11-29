@@ -1994,7 +1994,8 @@ claims:
       fc: {value: -0.166, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "estimate"], shown: ["-0.166"]}
       fc_lo: {value: -0.187, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 0], shown: ["-0.187"]}
       fc_hi: {value: -0.145, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 1], shown: ["-0.145"]}
-allow: ["1.29", "1.22",  # 1.29, 1.22: arithmetic of the deck v5 slide-3 illustration (verify 0.95, skip 1.00 clean, -1 rare fault), not results
+allow: ["6.2", "1.29", "1.22",  # 6.2: a section number of Calibrate-Then-Act cited in Related Work, not a result
+         # 1.29, 1.22: arithmetic of the deck v5 slide-3 illustration (verify 0.95, skip 1.00 clean, -1 rare fault), not results
        "0.95", "1.0", "1e-9", "2.0", "+0.05",  # paper v3: a stated pi threshold, cost and table parameters, Apache 2.0, a registered prediction bound
        "1,000", "10,000", "95%", "1e-4", "2e-5", "8,192", "2503.20783", "2508.11800", "62,892", "251,570", "87,180", "116,240", "2.0%", "0.90",  # write-up constants: sample sizes, hyperparameters, arXiv ids, task amounts, a cited survey range, a registered threshold
        "3.12", "2.11", "5.22", "1.7", "0.23", "0.8", "0.80", "0.30", "0.02", "0.5", "0.3",
