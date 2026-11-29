@@ -1,5 +1,10 @@
 # P6 results (registered analysis, all three seeds)
 
+> **Erratum (see `PREREGISTRATION_P6_ADDENDUM4.md`).** The models evaluated below omitted the Dw_aug warm start: each
+> P6 RL adapter was merged into the raw base model instead of onto its Dw_aug starting point. These numbers are not a
+> valid P6 result and do not show that GRPO destroyed the transfer. A corrected evaluation is pending.
+
+
 Run 2026-11-29: seeds 0-2 of both arms on HF Jobs H200 (addenda 1 and 3); analysis `scripts/p6_stats.py` (task 2320)
 after `freeze_p6.py --check` passed. Output: `results/p6/p6_summary.json`; per-run summaries `results/p6/*.summary.json`.
 
