@@ -1,15 +1,44 @@
 # ActionProof: final-round deck (source)
 
-**The rendered deck is `docs/submission/ActionProof_deck.pdf`** (12 slides, public in this repository). Its source
+**The rendered deck is `docs/submission/ActionProof_deck.pdf`** (19 slides, public in this repository). Its source
 files are in `docs/submission/deck/`; the PDF is rendered from them with Chrome.
 
 **This file mirrors every number and claim on it.** It is scanned by `python scripts/s2_numcheck.py`, so every number
 here resolves through `claims/claims.yaml`. The deck shows the same numbers, some rounded for display ($1.49M on a
 slide = 1,493,182 here).
 
-**Structure.** Six core slides, then an appendix. The thesis follows `docs/submission/FINAL_STORY_DECISION.md`.
+**Structure.** Eight theory-first core slides, then the practical study and full tables as an appendix. The thesis follows `docs/submission/FINAL_STORY_DECISION.md`.
 
 ---
+
+## Core (theory-first, slides 1-8)
+
+1. **The tool said "ok". The database disagreed.** Same reply, four realities (hook, kept).
+2. **The question.** GRPO scores each attempt against its group; in a tool task the whole group shares one hidden world
+   (database and silent fault). The decision studied: check before saying "done"?
+3. **The mechanism.** Dividing by the group's standard deviation cancels the size of each world's stake: GRPO's update
+   follows a vote of worlds, std-free keeps the value. Toy arithmetic on the slide (90% clean worlds, a check costs
+   0.05; 10% phantom worlds, a check saves 1.0: value +0.055, vote -0.8) is an illustration, not a result.
+4. **Test 1 (`PREREGISTRATION_TH1.md`).** 731 held-out problems: GRPO's decision predicted in 721 of 721; vote followed
+   in 77 of 77 disagreement cells (152 of 152); std-free follows the value in 661 of 661. H6 not supported (53 of 75);
+   H7 untestable (3 pairs).
+5. **Test 2 (`PREREGISTRATION_AD_C1.md`).** Tiny Aya Global 3.35B, five runs per method: warm start 0.687, GRPO 0.687
+   in all five runs with 0.00 reads, std-free 0.807 with 1.62 reads; +0.120, CI [0.088, 0.153], [0.075, 0.167] with
+   runs resampled. Degenerate GRPO arm: p = 0.016 is the test's floor. Post hoc: sampled reads 0.189 at the warm start,
+   0.000 to 0.001 after GRPO.
+6. **Test 3 (`PREREGISTRATION_AD_C2.md`), one run per arm.** GRPO reads 0.000 at costs 0.05 and 0.01 and 2.723 at cost 0;
+   std-free 1.810 then 2.630; std-free beats GRPO at 0.01 by +0.113 [+0.077, +0.152]; five of five predictions held.
+7. **The system and the benchmark** (the instrument; kept from the previous deck).
+8. **Scope.** No new optimiser; not "GRPO always fails"; one model family and simulator; B4 script 0.864 beats agent D
+   0.724 on TXN; P6 collapsed (appendix).
+
+Appendix adds: P6 negative result (Dw_aug 0.741 / 0.842 / 0.714 against P6 0.007 / 0.007 to 0.008 / 0.007 to 0.009,
+`docs/submission/MATCHED_P4_P6.md`) and the status of TXN v2, ATK1 and the self-healing loop (built, no trained-model
+result).
+
+---
+
+# Appendix: the practical study (previous core slides)
 
 ## 1. The tool said “ok”. The database disagreed. (hook)
 
