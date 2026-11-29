@@ -20,6 +20,7 @@ HUB = [("model", "atharvgaur18/actionproof-agent-d", "Recommended agent D (merge
        ("model", "atharvgaur18/actionproof-warmstart-dwaug", "P4 warm starts Dw_aug (seeds 0-2)"),
        ("model", "atharvgaur18/actionproof-agent-a", "Reference agent A (recovery-start GRPO)"),
        ("model", "atharvgaur18/actionproof-agent-dn", "Dn, no-std GRPO (P3, not supported)"),
+       ("model", "atharvgaur18/actionproof-hidden-world-adapters", "Main paper (hidden world): AD-C1 warm start, GRPO s0-4, std-free s0-4, AWRB s0-4, AWRBN s0-4; AD-C2 GRPO c=0, GRPO c=0.01, std-free c=0.01 (one run each)"),
        ("model", "atharvgaur18/actionproof-p6-adapters", "P6 adapters: GRPO continued from Dw_aug (canonical and surface arms, seeds 0-2); apply on Dw_aug seed k"),
        ("model", "atharvgaur18/actionproof-sel1-adapters", "SEL1 arms SEL and CTL (seeds 0-2), registered SEL1"),
        ("dataset", "atharvgaur18/actionproof-traces", "Episode traces, frozen splits, judge cases"),
@@ -27,6 +28,11 @@ HUB = [("model", "atharvgaur18/actionproof-agent-d", "Recommended agent D (merge
        ("space", "atharvgaur18/actionproof", "Replay Space (recorded episodes, no model calls)"),
        ("model", "CohereLabs/tiny-aya-global", "Base model (third party, gated)")]
 RESULTS = {  # file -> (registration or status, script)
+    "results/theory/th1_heldout_summary.json": ("PREREGISTRATION_TH1.md", "scripts/theory/th1_report.py"),
+    "results/theory/th1_heldout_posthoc_h6.json": ("post hoc (H6 explanation), not registered", "scripts/theory/th1_posthoc_h6.py"),
+    "results/theory/scan.json": ("exact enumeration (paper worked examples)", "scripts/theory/scan.py"),
+    "results/ad/c1_summary.json": ("PREREGISTRATION_AD_C1.md", "scripts/ad/c1_stats.py"),
+    "results/ad/c2/c2_summary.json": ("PREREGISTRATION_AD_C2.md (one training run per arm)", "scripts/ad/c2_stats.py"),
     "results/p1/p1_summary.json": ("PREREGISTRATION_P1.md", "scripts/p1_stats.py"),
     "results/p3/p3_summary.json": ("PREREGISTRATION_P3.md", "scripts/p3_stats.py"),
     "results/p4/p4_summary.json": ("PREREGISTRATION_P4.md", "scripts/p4_stats.py"),
@@ -77,7 +83,7 @@ def main() -> None:
          "licence": {"code": "Apache-2.0", "models": "CC-BY-NC-4.0 (derived from Cohere Aya; research use only)"},
          "environment": ENV, "hub": {}, "splits": {}, "results": {}, "not_released": [
              "P5 SFT models on Tiny Aya Fire, Water, Earth and Aya Expanse 8B (results and episodes only)",
-             "P2 and AD-C1 adapters (cluster only)"]}
+             "P2 adapters (cluster only); AD-C1/AD-C2 adapters are released in atharvgaur18/actionproof-hidden-world-adapters"]}
     for kind, repo, what in HUB:
         m["hub"][repo] = {"kind": kind, "what": what, **hub(kind, repo)}
     try:  # the Hugging Face collection of the final-round artefacts (anonymous request)
