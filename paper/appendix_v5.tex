@@ -20,14 +20,14 @@ These are the three assumptions of \S\ref{sec:setup}, numbered: \textbf{A1} (ali
 \textbf{A2} (independence) rollouts are conditionally independent given the states;
 \textbf{A3} (exchangeability) the group law is exchangeable with marginal $w$.
 
-\paragraph{Proposition 1 (Bernstein form).} For a centred estimator ($\sum_iA_i=0$),
+\paragraph{Lemma A (Bernstein form).} For a centred estimator ($\sum_iA_i=0$),
 $\sum_iA_i(r_i-\pi)=\sum_{i:r_i=1}A_i$. Given the reader set $S$ with $|S|=k$, A1 and A3 make the law of
 $(z,o,R)$ independent of $\pi$. It depends on $S$ only through $k$. Hence
 $U(\pi)=\sum_kC(G,k)\pi^k(1-\pi)^{G-k}b_k$ with $b_k$ free of $\pi$ and $b_0=b_G=0$. Writing $t=\pi/(1-\pi)$,
 $U=(1-\pi)^G\sum_kC(G,k)b_kt^k$, so by Descartes' rule the number of interior zeros is at most the number of sign
 changes of $(b_1,\dots,b_{G-1})$. $\square$
 
-\paragraph{Proposition 2 (centred estimators ignore the group law).}
+\paragraph{Proposition 1 (centred estimators ignore the group law; main text Proposition 1).}
 $\sum_{S}d_i=(1-\tfrac kG)\sum_SR_i-\tfrac kG\sum_{\bar S}R_j$. By A1 and A3 each reader's state has marginal $w$, so
 $\mathbb E[R_i\mid i\in S]=\mu_1$, and likewise $\mu_0$ for skippers. Hence $b_k=\tfrac{k(G-k)}G\Delta Q$. Summing
 with $\mathbb E[k(G-k)]=G(G-1)\pi(1-\pi)$ gives $(G-1)\pi(1-\pi)\Delta Q$. For general trajectories, the cross terms
@@ -64,11 +64,11 @@ $\alpha$: $d_{\rm skip}=(G-1)(\alpha-R^\ast)/G$, each reader has $d=-(\alpha-R^\
 $\hat\sigma=|\alpha-R^\ast|/\sqrt G$. So $\sum_{\rm readers}A=(G-1)\sgn(\beta_{z_{\rm skip}})/\sqrt G$. The skipper's
 state has marginal $w$ under every exchangeable law (A1, A3). $\square$
 
-\paragraph{Proposition 3 (critical correlation).} For the mixture,
+\paragraph{Lemma B (critical correlation).} For the mixture,
 $b_1(\rho)=\rho b_1^{\rm sh}+(1-\rho)b_1^{\rm iid}$ and $b_1^{\rm sh}=(G-1)\mathcal V/\sqrt G$, so never-verify is
 stable iff $\rho>\rho^\ast=b_1^{\rm iid}/(b_1^{\rm iid}-b_1^{\rm sh})$.
 
-\paragraph{Propositions 4--6 (other estimators).}
+\paragraph{Lemmas C--E (other estimators).}
 \begin{itemize}
 \item \emph{AWRB}: replacing $R$ by $\mathbb E[R\mid$ own observations$]$ gives every state $\beta=p(V+L)-c$ when
 $s=d=1$ and the cost is state-independent. The vote is then $\sgn\Delta Q$. Otherwise the clean state's $\beta$
