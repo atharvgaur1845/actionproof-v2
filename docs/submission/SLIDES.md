@@ -1,3 +1,5 @@
+> **Superseded (2026-11-29).** The canonical presentation is the theory-first deck v5: `docs/submission/ActionProof_deck_v5.pdf` (source `docs/submission/deck_v5/`, speaker notes, 1- and 3-minute scripts and an evidence map there). This file and `ActionProof_deck.pdf` describe the earlier practical-story deck and are kept for history; the number checker still scans this file.
+
 # ActionProof: final-round deck (source)
 
 **The rendered deck is `docs/submission/ActionProof_deck.pdf`** (12 slides, public in this repository). Its source

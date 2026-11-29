@@ -1,6 +1,6 @@
 # ActionProof: training small agents to reconcile transactions when "ok" does not mean it happened
 
-> **Read this first (2026-11-28).** The submitted paper is `paper/main_v5.pdf`, *The Hidden World in the Group: How
+> **Read this first (2026-11-29).** The submitted paper is `paper/main_v5.pdf` and the presentation is `docs/submission/ActionProof_deck_v5.pdf`, *The Hidden World in the Group: How
 > GRPO Mislearns Costly Verification in Agentic RL*. This write-up is the long-form technical report on the
 > **instrument** that paper uses (the TXN benchmark, the trained recovery agent and the live demo); its own claims
 > below are unchanged and still hold. Where this file calls the theory a separate or companion claim, that text is

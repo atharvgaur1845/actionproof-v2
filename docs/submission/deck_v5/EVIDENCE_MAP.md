@@ -50,7 +50,4 @@ Checked on 2026-11-29 (12:30-12:45 IST) against: `paper/main_v4.tex`, `paper/EVI
 
 Not shown anywhere: TXN v2, ATK1, RG3 and the self-healing loop (no trained-model results; one "next" line on slide 9).
 
-`scripts/s2_numcheck.py` scans only the documents listed under `documents:` in `claims/claims.yaml`; deck v5 is not in
-that list, so the checker does not cover these files. This map is the audit trail instead.
-| 9b | R1: every GRPO arm within -0.012 to +0.011 of its warm start (IFEval 541, BFCL v4) | `results/r1/r1_summary.json` contrasts `*_vs_warm` | registered (retention) |
-| 9b | A15/A16: probe accuracy 1.0 at layer 18 in 25 checkpoints; patching rule 0/5 R_V seeds; ablation rule 5/5 | `results/a16/a16_summary.json` (`trajectory`, `causal`) | registered (decodable; causal not established) |
+`scripts/s2_numcheck.py` scans this deck's `SPEAKER_NOTES.md`, `SCRIPT_1MIN.md` and `SCRIPT_3MIN.md` (listed under `documents:` in `claims/claims.yaml`; 0 failures on 2026-11-29). The slide HTML carries the same numbers; this map ties each to its file.

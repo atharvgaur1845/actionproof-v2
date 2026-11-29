@@ -18,6 +18,6 @@ About 430 words. Slide numbers in brackets; numbers as on the slides (sources in
 
 **[8] The system (10 s).** Tool says ok, the write may not have happened, the agent decides whether to verify, a verifier reads the final database. Simulator only.
 
-**[9] Limits (15 s).** A scripted reconciliation still beats the learned agent, 0.864 to 0.724; the benchmark has validity limits; one simulator, one model family; not a new optimiser. P6's first evaluation was invalid because of a merge bug, which we disclosed.
+**[9] Limits (15 s).** A scripted reconciliation still beats the learned agent, 0.864 to 0.724; the benchmark has validity limits; one simulator, one model family; not a new optimiser. P6's first evaluation was invalid because of a merge bug, which we disclosed; the corrected re-evaluation, done after seeing the invalid outputs, shows GRPO from the randomised warm start keeping its transfer, with no gain from surface randomisation. After training, IFEval and BFCL scores do not move, and a layer-18 probe decodes the payment state but patching does not show causal use.
 
 **[10] Takeaway (10 s).** The grouping structure of an RL objective can decide which parts of the reward an agent learns to care about. If your groups share a hidden world and checking costs, do not divide by the group's standard deviation.

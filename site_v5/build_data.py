@@ -164,7 +164,7 @@ def build() -> dict:
         },
         "recorded": recorded(),
         "p6": {
-            "status": "first evaluation invalid (disclosed); Corrected evaluation (registered analysis, 3 seeds): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw_aug: renamed-tool API +0.016 [+0.006, +0.027], unseen workflow +0.071 [+0.056, +0.087], canonical +0.154 [+0.133, +0.174] (H2-H4 supported); false completion -0.166 [-0.187, -0.145] (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 [-0.007, +0.004], not supported).",
+            "status": "first evaluation invalid (disclosed); Corrected re-evaluation (registered design and analysis, 3 seeds; run after the invalid first outputs had been seen): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw_aug: renamed-tool API +0.016 [+0.006, +0.027], unseen workflow +0.071 [+0.056, +0.087], canonical +0.154 [+0.133, +0.174] (H2-H4 supported); false completion -0.166 [-0.187, -0.145] (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 [-0.007, +0.004], not supported).",
             "links": [link("PREREGISTRATION_P6.md", "Registration: PREREGISTRATION_P6.md"),
                       link("PREREGISTRATION_P6_ADDENDUM4.md", "Erratum: PREREGISTRATION_P6_ADDENDUM4.md")],
         },

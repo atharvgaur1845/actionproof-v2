@@ -12,6 +12,9 @@
 # strings that may appear in published documents for this number.
 
 documents:   # scanned by s2_numcheck.py
+  - docs/submission/deck_v5/SPEAKER_NOTES.md
+  - docs/submission/deck_v5/SCRIPT_1MIN.md
+  - docs/submission/deck_v5/SCRIPT_3MIN.md
   - docs/stage2/VIDEO_SCRIPT.md
   - docs/stage2/PRODUCT.md
   - docs/submission/WRITEUP.md
@@ -942,7 +945,8 @@ claims:
       eps_lo: {value: 0.452, file: results/theory/scan.json, key: ["cost_blindness", 2, "grpo"], shown: ["0.452"]}
       sev_grpo: {value: -2.961, file: results/theory/scan.json, key: ["severity", "rescale_witness", "grpo", 1], shown: ["-2.961", "−2.961", "2.961"]}
       sev_nostd0: {value: -0.015, file: results/theory/scan.json, key: ["severity", "rescale_witness", "nostd", 0], shown: ["-0.015", "−0.015", "0.015"]}
-      sev_nostd1: {value: 57.3, file: results/theory/scan.json, key: ["severity", "rescale_witness", "nostd", 1], shown: ["+57.3"]}
+      sev_nostd1: {value: 57.3, file: results/theory/scan.json, key: ["severity", "rescale_witness", "nostd", 1], shown: ["+57.3", "57.3"]}
+      sev_dq1: {value: 38.95, file: results/theory/scan.json, key: ["severity", "rescaled_delta_q", 1], shown: ["38.95", "+38.95"]}
       iid_pi: {value: 0.597, file: results/theory/scan.json, key: ["iid_interior", 48, "endpoint_from_0.5"], shown: ["0.597"]}
       iid_regret: {value: 0.101, file: results/theory/scan.json, key: ["iid_interior", 48, "regret"], shown: ["0.101"]}
       iid_G64: {value: 2.4, file: results/theory/scan.json, key: ["iid_interior", {"p": 0.3, "c": 0.05, "G": 64}, "G_one_minus"], shown: ["2.4"]}
@@ -1990,7 +1994,8 @@ claims:
       fc: {value: -0.166, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "estimate"], shown: ["-0.166"]}
       fc_lo: {value: -0.187, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 0], shown: ["-0.187"]}
       fc_hi: {value: -0.145, file: results/p6/p6_summary.json, key: ["hypotheses", "FCR_guardrail_surface_vs_dwaug_canonical", "ci95", 1], shown: ["-0.145"]}
-allow: ["0.95", "1.0", "1e-9", "2.0", "+0.05",  # paper v3: a stated pi threshold, cost and table parameters, Apache 2.0, a registered prediction bound
+allow: ["1.29", "1.22",  # 1.29, 1.22: arithmetic of the deck v5 slide-3 illustration (verify 0.95, skip 1.00 clean, -1 rare fault), not results
+       "0.95", "1.0", "1e-9", "2.0", "+0.05",  # paper v3: a stated pi threshold, cost and table parameters, Apache 2.0, a registered prediction bound
        "1,000", "10,000", "95%", "1e-4", "2e-5", "8,192", "2503.20783", "2508.11800", "62,892", "251,570", "87,180", "116,240", "2.0%", "0.90",  # write-up constants: sample sizes, hyperparameters, arXiv ids, task amounts, a cited survey range, a registered threshold
        "3.12", "2.11", "5.22", "1.7", "0.23", "0.8", "0.80", "0.30", "0.02", "0.5", "0.3",
        "90%",  # 90%: the author's estimate of the AI-drafted share of document text (WRITEUP §33), not a result  # 0.5, 0.3: registered H4 thresholds (PREREGISTRATION_A11 §9)

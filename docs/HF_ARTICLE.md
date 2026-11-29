@@ -62,7 +62,7 @@ examples, then GRPO through AgentTune, with and without dividing by the group st
 > - **What is new:** a precise account of when GRPO's group scoring hides the value of checking: when the attempts in
 >   a group share one hidden world. Proven, then tested in three registered experiments.
 > - **Evidence:** 721 of 721 analytical predictions; the agent result above; and a registered cost test (5 of 5
->   predictions held).
+>   predictions held, but from one training run per arm, so it is far weaker evidence than the five-run agent study).
 > - **What we say plainly:** all five GRPO runs ended exactly at the warm start, so that comparison is weaker than five
 >   varied runs would be; the cost test has one run per arm; everything is in a simulator.
 > - **Try it:** the live Space runs the trained agent on a real GPU and reveals the database after each run.
@@ -260,7 +260,7 @@ to 2.02 times per episode and reached 0.807 on average: +0.120 over GRPO, 95% CI
 | Std-free | 0.01 | 2.630 | 0.883 | 0.708 | 0.117 |
 
 Sealed split of 300 tasks, one training run per arm. Std-free beats GRPO at cost 0.01 by +0.113 [+0.077, +0.152], and
-it reads 1.05 [0.95, 1.15] more times per episode at 0.01 than at 0.05. All five registered predictions held. The
+it reads 1.05 [0.95, 1.15] more times per episode at 0.01 than at 0.05. All five registered predictions held, from one training run per arm. The
 theory explains the pattern: in a clean world a read only costs, so GRPO's vote against reading flips only when the
 cost reaches zero.
 
@@ -281,7 +281,7 @@ also reports a two-level interval that resamples runs, then tasks.
   names during RL, to keep its transfer. Its first registered evaluation was invalid: the evaluated models were merged
   onto the raw base model instead of the warm start, so they did not contain the warm start at all (erratum:
   [`PREREGISTRATION_P6_ADDENDUM4.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/PREREGISTRATION_P6_ADDENDUM4.md)).
-  Corrected evaluation (registered analysis, 3 seeds): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw_aug: renamed-tool API +0.016 [+0.006, +0.027], unseen workflow +0.071 [+0.056, +0.087], canonical +0.154 [+0.133, +0.174] (H2-H4 supported); false completion -0.166 [-0.187, -0.145] (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 [-0.007, +0.004], not supported). Details in
+  Corrected re-evaluation (registered design and analysis, 3 seeds; run after the invalid first outputs had been seen): GRPO continued from the P4 warm start kept and improved its transfer. Surface-randomised RL vs Dw_aug: renamed-tool API +0.016 [+0.006, +0.027], unseen workflow +0.071 [+0.056, +0.087], canonical +0.154 [+0.133, +0.174] (H2-H4 supported); false completion -0.166 [-0.187, -0.145] (guardrail passes). Surface randomisation added nothing over canonical GRPO (H1 -0.001 [-0.007, +0.004], not supported). Details in
   [`docs/P6_RESULTS.md`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/P6_RESULTS.md).
 
 ### Sample input and output

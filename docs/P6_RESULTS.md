@@ -1,4 +1,4 @@
-# P6 results (corrected evaluation, registered analysis, all three seeds)
+# P6 results (corrected re-evaluation of the registered design, all three seeds)
 
 **Read first.** The first registered evaluation of P6 was invalid: each RL adapter was merged into the raw base model
 instead of onto its Dw_aug warm start, so the evaluated models did not contain the warm start
