@@ -10,6 +10,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do\_\do\.\do\:\do\-}
 \usepackage{graphicx}
@@ -101,20 +102,20 @@ affine rescalings of each world's rewards, for any policy and episode structure 
 deterministic per-world rewards it has the sign of the vote at every finite group size (Corollary~\ref{cor:vote}).
 Under three stated assumptions the std-free update follows the value under every group law
 (Proposition~\ref{prop:bern}), and independent worlds do not repair GRPO (Corollary~\ref{cor:homog}). The exact vote
-does not cover stochastic repair, which is the language agent's case.
+does not cover stochastic repair, the language agent's case.
 
-Each of the three registered tests answers a question that the previous step leaves open (\S\ref{sec:exp}). The proofs
-fix the expected update; whether a learner that follows noisy gradients ends where the theory says is a separate
-question, which an analytical test on 731 held-out problems answers. Exact problems are not language models, so we
-then train a 3.35B tool agent with each estimator. GRPO did not move from its warm start there, which cannot separate
-``GRPO ignores the cost of checking'' from ``GRPO did nothing''. A cost intervention, with one training run per arm,
-addresses that gap.
-
-The contributions are modest: the shared hidden world identified as part of the group in agentic GRPO, with its
-consequences for a costly information action proved; a registered analytical test, including the hypothesis that
-failed and the one that could not be tested; and registered language-agent evidence consistent with the theory, with
-its limits stated where the numbers appear. The std-free estimator is Dr.~GRPO's, the simulator is synthetic, and
-nothing here shows how often this regime arises in deployed systems.
+The evidence is graded, and each step answers a question the previous one leaves open (\S\ref{sec:exp}).
+(1)~The mathematical result is exact under its stated assumptions. (2)~An analytical test on 731 held-out problems
+asks whether noisy learners end where the theory says: it predicts GRPO's learned decision in all 721 decided cells;
+H6 is not supported (53 of 75) and H7 is untestable. (3)~In a 3.35B tool agent (AD-C1), std-free gains $+0.120$
+[0.088, 0.153] over GRPO, but the GRPO arm is degenerate (all five runs end at the warm start), so it cannot tell
+ignoring the cost of checking from doing nothing. (4)~A cost intervention (AD-C2), one training run per arm,
+addresses that gap. (5)~In a practical application, TXN v1 (Appendix~\ref{app4:practical}), a hand-written
+reconciliation script (B4) beats the trained agent (D, seed 0), 0.864 against 0.724 verified completion, and a
+read-free same-key double send reaches 308 of 440. The A15/A16 probe shows that payment state is decodable, not that the
+model uses it. Our contribution is to identify the shared hidden world as part of the group in
+agentic GRPO and prove its consequences for a costly information action. The std-free estimator is Dr.~GRPO's, the
+simulator is synthetic, and nothing here shows how often this regime arises in deployed systems.
 
 \section{Related work}\label{sec:related}
 \paragraph{What does group-relative optimisation optimise?} GRPO \citep{shao2024deepseekmathpushinglimitsmathematical}
@@ -131,7 +132,8 @@ makes training insensitive to a global rescaling of rewards; GDPO normalises eac
 \citep{liu2026gdpo}. Our invariance is per hidden world rather than global, and it comes from the group, not from the
 optimiser. Scale invariance of z-scored rewards is itself known \citep{wang2026darkroom}; what is new is treating the
 hidden world as part of the group and working out the exact consequence for a costly decision. RLOO
-\citep{ahmadian2024back} and Dr.~GRPO's estimator serve as our averaging-only references; we propose neither.
+\citep{ahmadian2024back} and Dr.~GRPO's estimator serve as our averaging-only references; we propose neither
+(Table~\ref{tab:relwork}, Appendix~\ref{app4:relwork}, compares prior work with ours).
 
 \paragraph{Verification and exploration in tool agents.} Calibrate-Then-Act prices exploration actions and reports
 GRPO collapsing to one policy across costs \citep{ding2026calibratethenactcostawareexplorationllm}; its group
@@ -147,7 +149,7 @@ from the policy.
 \paragraph{Tool failures and ambiguous execution.} Work on duplicate side effects \citep{li2026doesexactlyoncelivemodel},
 recovery from ambiguous outcomes \citep{zhu2026evidenceguidedrecoveryaiagents} and fabricated success after silent
 failures \citep{kaynar2026toolsfailagentsfabricate} studies evaluation and inference-time behaviour. We study the
-training estimator. Appendix~\ref{app4:lit} records which of these papers were read in full.
+training estimator. Appendix~\ref{app4:lit} lists which of them were read in full.
 
 \section{Setting}\label{sec:setup}
 \paragraph{One decision.} After a write tool replies ``ok'', the agent either continues or \emph{verifies} (reads the
