@@ -185,8 +185,8 @@ Under the shared group law and as $\epsilon\to0$, GRPO's expected update does no
 world are rescaled by a positive factor and shifted, separately for each world. This holds for any policy and any
 episode structure. With $\epsilon>0$ it holds up to a factor $\lambda\hat\sigma/(\lambda\hat\sigma+\epsilon)$.
 \end{theorem}
-\noindent The statement is about the expected update, not about convergence, and it needs no assumption on the
-episode beyond the shared law. The std-free update has no divisor and therefore weights each world by its scale.
+\noindent It concerns the expected update, not convergence. The std-free update has no divisor, so it weights each world by
+its scale.
 Proofs are in Appendix~\ref{app3:proofs}.
 
 The theorem says what GRPO ignores. What it keeps, when rewards are deterministic, is each world's direction.
@@ -199,10 +199,9 @@ the std-free update moves from $-0.015$ to $+57.3$ (exact computation, \path{res
 success is part of the world, the vote is $2ps-1$ for any $0<c<V+L$, so the familiar rule ``verify if $p\,s>1/2$'' is
 the vote in disguise. The corollary does not hold exactly in three cases worked out in Appendix~\ref{app3:counter}:
 a cost that is tiny relative to $\epsilon$, repair that succeeds by chance (the language agent's case), and noisy
-rewards within a world. These are the boundaries of the exact vote, not of Theorem~\ref{thm:inv}.
+rewards within a world. Theorem~\ref{thm:inv} does not need deterministic rewards, so the last two leave it intact.
 
-A natural objection is that the problem lies in sharing worlds and that the remedy is to stop sharing them. The next
-two results show that the estimator, not the law, decides.
+Is the remedy to stop sharing worlds? The next two results say the estimator, not the law, decides.
 \begin{proposition}[averaging-only estimators do not care about the group law]\label{prop:bern}
 Under aliasing, independence and exchangeability, the std-free update equals $(G-1)\pi(1-\pi)\Delta Q$ under every
 group law. It always follows the value.

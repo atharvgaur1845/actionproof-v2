@@ -40,16 +40,16 @@
 \newlabel{sec:th1}{{5.1}{4}{Does a learner end where the theory says?}{subsection.5.1}{}}
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{tab:th1h}{{1}{4}{The seven registered hypotheses of the analytical test. H3's 152 cells include all 77 shared-law cells in which vote and value disagree; H6 asks for GRPO's loss to be within 0.01 of std-free's. Source: \path {results/theory/th1_heldout_summary.json}}{table.caption.13}{}}
+\newlabel{fig:th1}{{1}{4}{Analytical test: share of problems in which each estimator learns the value-optimal decision, by group law (731 problems, 10 seeds each). Averaging-only estimators are unaffected by the law; GRPO is worst with shared worlds and still far off with independent ones. Source: \path {results/theory/th1_heldout_summary.json}}{figure.caption.15}{}}
 \citation{salamanca2026tinyayabridgingscale}
 \citation{lyngkhoi2026agenttuneunifiedtraininglifecycle}
-\newlabel{fig:th1}{{1}{5}{Analytical test: share of problems in which each estimator learns the value-optimal decision, by group law (731 problems, 10 seeds each). Averaging-only estimators are unaffected by the law; GRPO is worst with shared worlds and still far off with independent ones. Source: \path {results/theory/th1_heldout_summary.json}}{figure.caption.15}{}}
 \newlabel{sec:llm}{{5.2}{5}{Does a trained language agent show the signature?}{subsection.5.2}{}}
 \newlabel{fig:c1}{{2}{5}{Language-agent comparison, one point per training run (300 unseen tasks). All five GRPO runs sit on the warm start (ring). AWRB averages the reward over worlds the agent cannot tell apart. Source: \path {results/ad/conf_summaries/}}{figure.caption.19}{}}
+\newlabel{sec:c2}{{5.3}{5}{Does GRPO respond to the cost of checking?}{subsection.5.3}{}}
+\citation{wang2026darkroom}
 \newlabel{tab:c2}{{2}{6}{Cost intervention on the sealed split (300 tasks, 120 faulted; greedy decoding; one training run per arm). Source: \path {results/ad/c2/c2_summary.json}}{table.caption.22}{}}
-\newlabel{sec:c2}{{5.3}{6}{Does GRPO respond to the cost of checking?}{subsection.5.3}{}}
 \newlabel{sec:disc}{{6}{6}{Discussion}{section.6}{}}
 \newlabel{sec:concl}{{7}{6}{Conclusion}{section.7}{}}
-\citation{wang2026darkroom}
 \bibdata{refs_v4}
 \bibcite{ahmadian2024back}{{1}{2024}{{Ahmadian et~al.}}{{Ahmadian, Cremer, Gall{\'e}, Fadaee, Kreutzer, Pietquin, {\"U}st{\"u}n, and Hooker}}}
 \bibcite{bay2026grpodrgrpodapo}{{2}{2026}{{Bay and Yearick}}{{}}}
@@ -91,7 +91,7 @@
 \newlabel{app3:repro}{{J}{11}{Reproduction}{appendix.J}{}}
 \newlabel{app4:est}{{K}{11}{Test 1: all ten estimators}{appendix.K}{}}
 \newlabel{app4:practical}{{L}{11}{The practical ActionProof study (context)}{appendix.L}{}}
+\newlabel{app4:lit}{{M}{11}{Literature comparison: what was read}{appendix.M}{}}
 \newlabel{tab:est}{{4}{12}{TH1 held-out, 731 cells, 10 seeds per cell, synthetic trainer (not language-model runs) (\path {results/theory/th1_heldout_summary.json}, \texttt {descriptive}). Mean regret is dominated by high-severity cells}{table.caption.64}{}}
 \newlabel{tab:track3}{{5}{12}{Track 3 metrics for the AD-C1 arms (descriptive; means over seeds, greedy decoding, 300 unseen \texttt {cw\_conf} tasks: 121 faulted, 179 clean; range over seeds in brackets). Eval seconds are wall time for the whole batched split on one GPU, not per-request latency. Batch-1 latency was measured on the same Tiny Aya Global base with a LoRA adapter (40 ProcureSim dev episodes): warm start 2.44\,s per episode (p95 3.05\,s), database-reward GRPO agent 3.82\,s (p95 4.68\,s), whose episodes include read-backs. Per-run values: \path {results/ad/conf_summaries/}, \path {docs/research/AD_C1_ANALYSIS.md}. Sources: \path {results/ad/track3_metrics.json}, \path {scripts/paper/v4_track3_table.py}}{table.caption.65}{}}
-\newlabel{app4:lit}{{M}{12}{Literature comparison: what was read}{appendix.M}{}}
 \gdef \@abspage@last{12}
