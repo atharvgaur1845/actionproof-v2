@@ -6,7 +6,9 @@ the value back.
 
 **Links (everything in one place).**
 [HF collection: every model, adapter, dataset and Space](https://huggingface.co/collections/atharvgaur18/actionproof-everything-lexsi-2026-track-3-6b0b3bda152727794d53e5a3)
-· [live demo](https://huggingface.co/spaces/atharvgaur18/actionproof-live)
+· [interactive demo (no GPU)](https://huggingface.co/spaces/atharvgaur18/actionproof-hidden-world)
+· [live model demo](https://huggingface.co/spaces/atharvgaur18/actionproof-live) (may be paused)
+· [slides (PDF)](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/submission/ActionProof_deck_v5.pdf)
 · [paper (PDF)](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/paper/main_v5.pdf)
 · [code](https://github.com/atharvgaur1845/actionproof-v2/tree/submission-candidate)
 · [the paper's adapters](https://huggingface.co/atharvgaur18/actionproof-hidden-world-adapters)
@@ -336,7 +338,8 @@ stored):
   trained agent shown in the demo: [`actionproof-agent-d`](https://huggingface.co/atharvgaur18/actionproof-agent-d).
   No GGUF or quantised builds were made.
 - **GitHub repo.** https://github.com/atharvgaur1845/actionproof-v2 (branch `submission-candidate`).
-- **Demo / Space.** [live demo](https://huggingface.co/spaces/atharvgaur18/actionproof-live) (real model on an L4 GPU) and the replay
+- **Demo / Space.** [interactive demo](https://huggingface.co/spaces/atharvgaur18/actionproof-hidden-world) (static, no GPU: the paper's mechanism computed live, plus an evidence
+  explorer); [live model demo](https://huggingface.co/spaces/atharvgaur18/actionproof-live) (real model on a GPU; may be paused) and the replay
   site https://huggingface.co/spaces/atharvgaur18/actionproof.
 - **Video / slides.** https://github.com/atharvgaur1845/actionproof-v2/releases/tag/video-v4 and
   [`docs/submission/ActionProof_deck.pdf`](https://github.com/atharvgaur1845/actionproof-v2/blob/submission-candidate/docs/submission/ActionProof_deck.pdf).
